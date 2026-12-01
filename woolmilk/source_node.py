@@ -139,10 +139,9 @@ class SourceNode(flight.FlightServerBase):
                 "role": "source",
                 "status": self.current_status,
                 "config": config,
-                "metrics": {
-                    "rows_sent": routing.rows_sent(),
-                    "uptime": time.time() - self.started_at,
-                },
+                "metrics": dict(
+                    routing.metrics(), uptime=time.time() - self.started_at
+                ),
                 "targets": routing.targets(self.runtime_config, self.all_targets()),
             }
             yield flight.Result(json.dumps(info).encode("utf-8"))

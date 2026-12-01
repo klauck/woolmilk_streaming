@@ -1,4 +1,5 @@
 import threading
+import time
 from collections import Counter
 from functools import cache
 from itertools import count
@@ -12,6 +13,7 @@ from pyarrow import flight
 from woolmilk.runtime_config import RuntimeConfig
 
 sent = Counter()
+totals = Counter()
 sent_lock = threading.Lock()
 
 
@@ -35,10 +37,10 @@ def accept(raw):
     return config
 
 
-def rows_sent():
-    """Rows this node has sent to each target, reported by GET_INFO."""
+def metrics():
+    """What this node has sent and how long splitting took, reported by GET_INFO."""
     with sent_lock:
-        return dict(sent)
+        return dict(totals, rows_sent=dict(sent))
 
 
 @cache
@@ -71,7 +73,7 @@ class Router:
     def __init__(self, offset=0):
         self.turn = count(offset)
 
-    def split(self, batch, config, targets):
+    def partition(self, batch, config, targets):
         if len(targets) <= 1:
             return [(address, batch) for address in targets]
         if config.partitioning is None:
@@ -112,7 +114,14 @@ class Writer:
         chosen = targets(config, self.start_targets)
         for dropped in set(self.streams) - set(chosen):
             self.streams.pop(dropped).done_writing()
-        for address, part in self.router.split(batch, config, chosen):
+        start = time.perf_counter()
+        parts = self.router.partition(batch, config, chosen)
+        split_seconds = time.perf_counter() - start
+        bytes_out = batch.nbytes if parts else 0
+        with sent_lock:
+            totals["split_seconds"] += split_seconds
+            totals["bytes_out"] += bytes_out
+        for address, part in parts:
             if address not in self.streams:
                 self.streams[address], _ = client(address).do_put(self.descriptor, self.schema, options=self.options)
             if metadata is None:

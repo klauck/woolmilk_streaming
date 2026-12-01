@@ -76,9 +76,9 @@ class ProcessingNode(flight.FlightServerBase):
     def metrics(self):
         with self.totals_lock:
             return dict(
-                self.totals,
+                routing.metrics(),
+                **self.totals,
                 uptime=time.time() - self.started_at,
-                rows_sent=routing.rows_sent(),
             )
 
     def do_action(self, context, action):
@@ -263,6 +263,7 @@ class ProcessingNode(flight.FlightServerBase):
             cost_break_down["sending"].append(sending_total)
             with self.totals_lock:
                 self.totals["rows_in"] += batch.num_rows
+                self.totals["bytes_in"] += batch.nbytes
                 self.totals["bytes_out"] += batch_output_bytes
                 self.totals["query_seconds"] += querying_end - querying_start
                 self.totals["send_seconds"] += sending_total
