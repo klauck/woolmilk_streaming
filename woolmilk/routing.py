@@ -1,17 +1,16 @@
 import threading
-import zlib
 from collections import Counter
 from functools import cache
 from itertools import count
 
+import datafusion.functions.spark as spark
 import pyarrow as pa
 import pyarrow.compute as pc
+from datafusion import SessionConfig, SessionContext, col, lit
 from pyarrow import flight
 
 from woolmilk.runtime_config import RuntimeConfig
 
-SHIFT = pa.scalar(33, pa.uint64())
-MULTIPLIER = pa.scalar(0xFF51AFD7ED558CCD, pa.uint64())
 sent = Counter()
 sent_lock = threading.Lock()
 
@@ -42,33 +41,19 @@ def rows_sent():
         return dict(sent)
 
 
-def numbers(keys):
-    """Lets hash also split on text columns like city or name."""
-    if pa.types.is_integer(keys.type):
-        return pc.cast(keys, pa.int64())
-    hashes = [zlib.crc32(str(key).encode()) for key in keys.to_pylist()]
-    return pa.array(hashes, pa.int64())
-
-
-def mix(values):
-    values = pc.bit_wise_xor(values, pc.shift_right(values, SHIFT))
-    values = pc.multiply(values, MULTIPLIER)
-    return pc.bit_wise_xor(values, pc.shift_right(values, SHIFT))
-
-
-def seed(address):
-    return pa.scalar(zlib.crc32(address.encode()), pa.uint64())
+@cache
+def hash_target(total):
+    """The hash can be negative, the target must not be."""
+    hashed = spark.xxhash64(col("key"))
+    return ((hashed % lit(total)) + lit(total)) % lit(total)
 
 
 def by_hash(keys, targets):
-    """Rendezvous hashing, so a new target only takes over the keys it wins."""
-    keys = mix(numbers(keys).view(pa.uint64()))
-    scores = [mix(pc.bit_wise_xor(keys, seed(address))) for address in targets]
-    best = pc.max_element_wise(*scores)
-    chosen = pa.scalar(0, pa.int64())
-    for index, score in enumerate(scores):
-        chosen = pc.if_else(pc.equal(score, best), pa.scalar(index, pa.int64()), chosen)
-    return chosen
+    """Hashes in DataFusion, because pyarrow has no hash function for columns."""
+    ctx = SessionContext(SessionConfig().with_target_partitions(1))
+    rows = ctx.from_arrow(pa.record_batch([keys], ["key"]))
+    chosen = rows.select(hash_target(len(targets))).to_arrow_table()
+    return chosen.column(0).combine_chunks()
 
 
 def by_range(keys, bounds):
@@ -96,11 +81,15 @@ class Router:
             chosen = by_hash(keys, targets)
         else:
             chosen = by_range(keys, config.bounds)
-        parts = [
-            (address, batch.filter(pc.equal(chosen, pa.scalar(index, pa.int64()))))
-            for index, address in enumerate(targets)
-        ]
-        return [(address, part) for address, part in parts if part.num_rows]
+        order = pc.sort_indices(chosen)
+        ordered = batch.take(order)
+        runs = pc.run_end_encode(chosen.take(order))
+        parts = []
+        start = 0
+        for index, end in zip(runs.values.to_pylist(), runs.run_ends.to_pylist()):
+            parts.append((targets[index], ordered.slice(start, end - start)))
+            start = end
+        return parts
 
 
 class Writer:

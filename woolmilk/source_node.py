@@ -99,6 +99,9 @@ class SourceNode(flight.FlightServerBase):
             return []
         return [{"name": field.name, "type": str(field.type)} for field in table.schema]
 
+    def all_targets(self):
+        return [f"{host}:{port}" for host, port in self.processing_nodes]
+
     def do_action(self, context, action):
         if action.type == SourceNodeActions.GET_STATUS:
             yield flight.Result(self.current_status.encode("utf-8"))
@@ -113,10 +116,13 @@ class SourceNode(flight.FlightServerBase):
             yield flight.Result(self.current_status.encode("utf-8"))
         elif action.type == SourceNodeActions.SET_CONFIG:
             try:
-                self.runtime_config = routing.accept(bytes(action.body.to_pybytes()))
+                config = routing.accept(bytes(action.body.to_pybytes()))
             except Exception as e:
                 yield flight.Result(f"ERR:{e}".encode("utf-8"))
                 return
+            if config.partitioning and config.forward_nodes is None:
+                config.forward_nodes = self.all_targets()
+            self.runtime_config = config
             yield flight.Result(b"OK")
         elif action.type == SourceNodeActions.GET_INFO:
             config = dict(
@@ -137,10 +143,7 @@ class SourceNode(flight.FlightServerBase):
                     "rows_sent": routing.rows_sent(),
                     "uptime": time.time() - self.started_at,
                 },
-                "targets": routing.targets(
-                    self.runtime_config,
-                    [f"{host}:{port}" for host, port in self.processing_nodes],
-                ),
+                "targets": routing.targets(self.runtime_config, self.all_targets()),
             }
             yield flight.Result(json.dumps(info).encode("utf-8"))
 

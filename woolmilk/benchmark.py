@@ -169,6 +169,7 @@ def benchmark(config_path: Path, experiment_dir: str, mode: str):
             push_config(cluster_nodes, experiment.node_config)
 
             prepare_source_nodes(experiment.source_nodes)
+            push_config(experiment.source_nodes, experiment.node_config)
             start_sending(experiment.source_nodes)
             print("waiting for source nodes to finish")
             wait_until_completion(experiment.source_nodes)
