@@ -55,6 +55,7 @@ class SourceNode:
     tuples_per_batch: int
     server_address: Optional[str] = None
     step: int = -1
+    offset: int = 0
     deployment_server: Optional[str] = "127.0.0.1"
     store_input: Optional[bool] = False
     input_folder: Optional[str] = None
@@ -332,6 +333,8 @@ class DeploymentRunner:
                 str(source_node.tuples_per_batch),
                 "--step",
                 str(source_node.step),
+                "--offset",
+                str(source_node.offset),
                 "--overall-tuples",
                 str(source_node.overall_tuples),
                 "--processing-nodes",
