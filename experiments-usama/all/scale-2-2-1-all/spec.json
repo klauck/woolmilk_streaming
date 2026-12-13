@@ -1,0 +1,198 @@
+{
+   "nodes": {
+      "s1": {
+         "type": "source",
+         "addr": "192.168.2.60:8007"
+      },
+      "s2": {
+         "type": "source",
+         "addr": "192.168.2.62:8007"
+      },
+      "p1": {
+         "type": "processing",
+         "addr": "192.168.2.61:8017"
+      },
+      "p2": {
+         "type": "processing",
+         "addr": "192.168.2.63:8017"
+      },
+      "sn1": {
+         "type": "sink",
+         "addr": "192.168.2.64:8027"
+      }
+   },
+   "topology": [
+      "s1 -> p1",
+      "s2 -> p2",
+      "p1 -> sn1",
+      "p2 -> sn1"
+   ],
+   "settings": {
+      "stream": "nexmark_bid",
+      "overall_tuples": 5000000,
+      "tuples_per_batch": 5000,
+      "batches_per_second": null,
+      "columns_to_encode": [
+         "url"
+      ],
+      "result_folder": null,
+      "input_folder": "input_data_v2_all",
+      "store_input": false,
+      "offset_step": 5000000,
+      "generator_executable": "nexmark",
+      "iterations": 3
+   },
+   "query_result_schema": {
+      "fields": [
+         {
+            "name": "auction",
+            "type": "int64"
+         },
+         {
+            "name": "bidder",
+            "type": "int64"
+         },
+         {
+            "name": "price",
+            "type": "int64"
+         },
+         {
+            "name": "channel",
+            "type": "string"
+         },
+         {
+            "name": "url",
+            "type": "string"
+         },
+         {
+            "name": "date_time",
+            "type": "int64"
+         },
+         {
+            "name": "extra",
+            "type": "string"
+         }
+      ]
+   },
+   "remote_servers": {
+      "192.168.2.60": {
+         "username": "picocluster",
+         "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+         "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+      },
+      "192.168.2.61": {
+         "username": "picocluster",
+         "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+         "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+      },
+      "192.168.2.62": {
+         "username": "picocluster",
+         "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+         "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+      },
+      "192.168.2.63": {
+         "username": "picocluster",
+         "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+         "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+      },
+      "192.168.2.64": {
+         "username": "picocluster",
+         "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+         "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+      }
+   },
+   "batch_bps_matrix": [
+      [
+         5000,
+         null
+      ],
+      [
+         12500,
+         null
+      ],
+      [
+         25000,
+         null
+      ]
+   ],
+   "opt_modes": [
+      {
+         "comp": null,
+         "enc": null,
+         "buffering": true
+      },
+      {
+         "comp": null,
+         "enc": null,
+         "buffering": false
+      },
+      {
+         "comp": null,
+         "enc": "dictionary",
+         "buffering": true
+      },
+      {
+         "comp": null,
+         "enc": "dictionary",
+         "buffering": false
+      },
+      {
+         "comp": "lz4",
+         "enc": null,
+         "buffering": true
+      },
+      {
+         "comp": "lz4",
+         "enc": null,
+         "buffering": false
+      },
+      {
+         "comp": "lz4",
+         "enc": "dictionary",
+         "buffering": true
+      },
+      {
+         "comp": "lz4",
+         "enc": "dictionary",
+         "buffering": false
+      },
+      {
+         "comp": "zstd",
+         "enc": null,
+         "buffering": true
+      },
+      {
+         "comp": "zstd",
+         "enc": null,
+         "buffering": false
+      },
+      {
+         "comp": "zstd",
+         "enc": "dictionary",
+         "buffering": true
+      },
+      {
+         "comp": "zstd",
+         "enc": "dictionary",
+         "buffering": false
+      }
+   ],
+   "queries": [
+      [
+         "gtH",
+         "SELECT auction, bidder, price, channel, url, date_time, extra FROM nexmark_data WHERE channel > 'H'"
+      ],
+      [
+         "ltB",
+         "SELECT auction, bidder, price, channel, url, date_time, extra FROM nexmark_data WHERE channel < 'B'"
+      ],
+      [
+         "gtz",
+         "SELECT auction, bidder, price, channel, url, date_time, extra FROM nexmark_data WHERE channel > 'z'"
+      ],
+      [
+         "all",
+         "SELECT auction, bidder, price, channel, url, date_time, extra FROM nexmark_data"
+      ]
+   ]
+}

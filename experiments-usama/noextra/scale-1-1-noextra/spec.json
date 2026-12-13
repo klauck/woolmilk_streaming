@@ -1,0 +1,95 @@
+{
+   "nodes": {
+      "s1": {
+         "type": "source",
+         "addr": "192.168.2.110:8007"
+      },
+      "sn1": {
+         "type": "sink",
+         "addr": "192.168.2.111:8027"
+      }
+   },
+   "topology": [
+      "s1 -> sn1"
+   ],
+   "settings": {
+      "stream": "nexmark_bid",
+      "overall_tuples": 10000000,
+      "tuples_per_batch": 10000,
+      "batches_per_second": null,
+      "columns_to_encode": [
+         "url"
+      ],
+      "result_folder": null,
+      "input_folder": "input_data_v2",
+      "store_input": false,
+      "offset_step": 0,
+      "generator_executable": "nexmark",
+      "iterations": 3
+   },
+   "query_result_schema": null,
+   "remote_servers": {
+      "192.168.2.110": {
+         "username": "picocluster",
+         "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+         "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+      },
+      "192.168.2.111": {
+         "username": "picocluster",
+         "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+         "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+      }
+   },
+   "batch_bps_matrix": [
+      [
+         10000,
+         null
+      ],
+      [
+         25000,
+         null
+      ],
+      [
+         50000,
+         null
+      ]
+   ],
+   "opt_modes": [
+      {
+         "comp": null,
+         "enc": null,
+         "buffering": false
+      },
+      {
+         "comp": null,
+         "enc": "dictionary",
+         "buffering": false
+      },
+      {
+         "comp": "lz4",
+         "enc": null,
+         "buffering": false
+      },
+      {
+         "comp": "lz4",
+         "enc": "dictionary",
+         "buffering": false
+      },
+      {
+         "comp": "zstd",
+         "enc": null,
+         "buffering": false
+      },
+      {
+         "comp": "zstd",
+         "enc": "dictionary",
+         "buffering": false
+      }
+   ],
+   "queries": [
+      [
+         "all",
+         "SELECT * FROM nexmark_data"
+      ]
+   ]
+}

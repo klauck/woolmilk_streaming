@@ -1,0 +1,126 @@
+{
+   "experiment": "scale-4-4-2",
+   "created": "2026-12-06",
+   "dataset": {
+      "variant": "all",
+      "stream": "nexmark_bid",
+      "columns": [
+         "auction",
+         "bidder",
+         "price",
+         "channel",
+         "url",
+         "date_time",
+         "extra"
+      ],
+      "bytes_per_tuple_uncompressed_ipc": 184,
+      "tuples_per_source": 5000000,
+      "node_folder": "woolmilk/input_data_v2_all/",
+      "generator": "local-scripts/generate_v2_chunks.py: one continuous nexmark stream split into 10M chunks, date_time continuous from 1785180000000 (+1 per row)",
+      "files": {
+         "nexmark_bid_5000000_0_1.parquet": {
+            "rows": "0 - 5,000,000",
+            "sha256": "7f5f18b60d508e0a41261fb3d0cdc8a94e22d0a909e7603d4d5a4914a0086705",
+            "bytes": 516839666
+         },
+         "nexmark_bid_5000000_5000000_1.parquet": {
+            "rows": "5,000,000 - 10,000,000",
+            "sha256": "6a919ebf2afa41add5eff5855da6cfdaa4d1fcb328356db56f03991e71979ec5",
+            "bytes": 516841239
+         },
+         "nexmark_bid_5000000_10000000_1.parquet": {
+            "rows": "10,000,000 - 15,000,000",
+            "sha256": "69b31b2b746060352915e46f8f70972dc4158d2992e033ef4cc2b0dd54432b76",
+            "bytes": 516886049
+         },
+         "nexmark_bid_5000000_15000000_1.parquet": {
+            "rows": "15,000,000 - 20,000,000",
+            "sha256": "1b8bccb8415c7083cb07dd06aaa1032efe7f708d80818a3557c59869a4af22e7",
+            "bytes": 516861662
+         }
+      }
+   },
+   "placement": {
+      "cubes": [
+         "PICO2-A (.80-.84)",
+         "PICO2-B (.85-.89)"
+      ],
+      "rule": "experiment owns these cubes exclusively; no other experiment runs in them",
+      "nodes": [
+         {
+            "source": "192.168.2.80:8007",
+            "offset": 0,
+            "processing": "192.168.2.81:8017",
+            "sink": "192.168.2.84:8027"
+         },
+         {
+            "source": "192.168.2.82:8007",
+            "offset": 5000000,
+            "processing": "192.168.2.83:8017",
+            "sink": "192.168.2.84:8027"
+         },
+         {
+            "source": "192.168.2.85:8007",
+            "offset": 10000000,
+            "processing": "192.168.2.86:8017",
+            "sink": "192.168.2.89:8027"
+         },
+         {
+            "source": "192.168.2.87:8007",
+            "offset": 15000000,
+            "processing": "192.168.2.88:8017",
+            "sink": "192.168.2.89:8027"
+         }
+      ],
+      "senders_per_sink": {
+         "192.168.2.84:8027": 2,
+         "192.168.2.89:8027": 2
+      }
+   },
+   "sweep": {
+      "compression": [
+         "raw",
+         "lz4",
+         "zstd"
+      ],
+      "encoding": [
+         "none",
+         "dictionary(url)"
+      ],
+      "tuples_per_batch": [
+         5000,
+         12500,
+         25000
+      ],
+      "use_buffering": [
+         true,
+         false
+      ],
+      "batches_per_second": "max (null)",
+      "filters": {
+         "gtH": {
+            "where": "WHERE channel > 'H'",
+            "rows_kept": "50%"
+         },
+         "ltB": {
+            "where": "WHERE channel < 'B'",
+            "rows_kept": "12.5%"
+         },
+         "gtz": {
+            "where": "WHERE channel > 'z'",
+            "rows_kept": "0%"
+         },
+         "all": {
+            "where": "none",
+            "rows_kept": "100%"
+         }
+      },
+      "iterations": 3,
+      "experiments": 144
+   },
+   "network": {
+      "link": "1 Gbit/s per node and per inter-cube link (~941 Mbit/s, ~118 MB/s measured)",
+      "sink_rule": "senders into one sink share its 1G; keep rate ~= 1/senders fills it at raw"
+   },
+   "sink_result_folder": null
+}

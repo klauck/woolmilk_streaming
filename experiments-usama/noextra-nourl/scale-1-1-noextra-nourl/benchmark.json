@@ -1,0 +1,376 @@
+{
+   "config": {
+      "remote_servers": {
+         "192.168.2.110": {
+            "username": "picocluster",
+            "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+            "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+         },
+         "192.168.2.111": {
+            "username": "picocluster",
+            "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+            "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+         }
+      }
+   },
+   "source_nodes": [
+      {
+         "processing_nodes": [
+            "192.168.2.111:8027"
+         ],
+         "stream": "nexmark_bid",
+         "overall_tuples": 20000000,
+         "tuples_per_batch": 25000,
+         "server_address": "192.168.2.110:8007",
+         "deployment_server": "192.168.2.110",
+         "generator_executable": "nexmark",
+         "input_folder": "input_data_v2_nourl",
+         "store_input": false,
+         "step": 1,
+         "offset": 0
+      }
+   ],
+   "node_configs": {
+      "maxbps_raw_25k_unbuffered_none_all": {},
+      "maxbps_raw_25k_unbuffered_enc_all": {},
+      "maxbps_lz4_25k_unbuffered_comp_all": {},
+      "maxbps_lz4_25k_unbuffered_comp_enc_all": {},
+      "maxbps_zstd_25k_unbuffered_comp_all": {},
+      "maxbps_zstd_25k_unbuffered_comp_enc_all": {},
+      "maxbps_raw_62.5k_unbuffered_none_all": {},
+      "maxbps_raw_62.5k_unbuffered_enc_all": {},
+      "maxbps_lz4_62.5k_unbuffered_comp_all": {},
+      "maxbps_lz4_62.5k_unbuffered_comp_enc_all": {},
+      "maxbps_zstd_62.5k_unbuffered_comp_all": {},
+      "maxbps_zstd_62.5k_unbuffered_comp_enc_all": {},
+      "maxbps_raw_125k_unbuffered_none_all": {},
+      "maxbps_raw_125k_unbuffered_enc_all": {},
+      "maxbps_lz4_125k_unbuffered_comp_all": {},
+      "maxbps_lz4_125k_unbuffered_comp_enc_all": {},
+      "maxbps_zstd_125k_unbuffered_comp_all": {},
+      "maxbps_zstd_125k_unbuffered_comp_enc_all": {}
+   },
+   "experiments": [
+      {
+         "included_nodes": [
+            0
+         ],
+         "iterations": 3,
+         "overridden_params": [
+            {
+               "tuples_per_batch": 25000,
+               "batches_per_second": null,
+               "compression": null,
+               "encoding": null
+            }
+         ],
+         "name": "maxbps_raw_25k_unbuffered_none_all",
+         "node_config": "maxbps_raw_25k_unbuffered_none_all"
+      },
+      {
+         "included_nodes": [
+            0
+         ],
+         "iterations": 3,
+         "overridden_params": [
+            {
+               "tuples_per_batch": 25000,
+               "batches_per_second": null,
+               "compression": null,
+               "encoding": "dictionary",
+               "columns_to_encode": [
+                  "channel"
+               ]
+            }
+         ],
+         "name": "maxbps_raw_25k_unbuffered_enc_all",
+         "node_config": "maxbps_raw_25k_unbuffered_enc_all"
+      },
+      {
+         "included_nodes": [
+            0
+         ],
+         "iterations": 3,
+         "overridden_params": [
+            {
+               "tuples_per_batch": 25000,
+               "batches_per_second": null,
+               "compression": "lz4",
+               "encoding": null
+            }
+         ],
+         "name": "maxbps_lz4_25k_unbuffered_comp_all",
+         "node_config": "maxbps_lz4_25k_unbuffered_comp_all"
+      },
+      {
+         "included_nodes": [
+            0
+         ],
+         "iterations": 3,
+         "overridden_params": [
+            {
+               "tuples_per_batch": 25000,
+               "batches_per_second": null,
+               "compression": "lz4",
+               "encoding": "dictionary",
+               "columns_to_encode": [
+                  "channel"
+               ]
+            }
+         ],
+         "name": "maxbps_lz4_25k_unbuffered_comp_enc_all",
+         "node_config": "maxbps_lz4_25k_unbuffered_comp_enc_all"
+      },
+      {
+         "included_nodes": [
+            0
+         ],
+         "iterations": 3,
+         "overridden_params": [
+            {
+               "tuples_per_batch": 25000,
+               "batches_per_second": null,
+               "compression": "zstd",
+               "encoding": null
+            }
+         ],
+         "name": "maxbps_zstd_25k_unbuffered_comp_all",
+         "node_config": "maxbps_zstd_25k_unbuffered_comp_all"
+      },
+      {
+         "included_nodes": [
+            0
+         ],
+         "iterations": 3,
+         "overridden_params": [
+            {
+               "tuples_per_batch": 25000,
+               "batches_per_second": null,
+               "compression": "zstd",
+               "encoding": "dictionary",
+               "columns_to_encode": [
+                  "channel"
+               ]
+            }
+         ],
+         "name": "maxbps_zstd_25k_unbuffered_comp_enc_all",
+         "node_config": "maxbps_zstd_25k_unbuffered_comp_enc_all"
+      },
+      {
+         "included_nodes": [
+            0
+         ],
+         "iterations": 3,
+         "overridden_params": [
+            {
+               "tuples_per_batch": 62500,
+               "batches_per_second": null,
+               "compression": null,
+               "encoding": null
+            }
+         ],
+         "name": "maxbps_raw_62.5k_unbuffered_none_all",
+         "node_config": "maxbps_raw_62.5k_unbuffered_none_all"
+      },
+      {
+         "included_nodes": [
+            0
+         ],
+         "iterations": 3,
+         "overridden_params": [
+            {
+               "tuples_per_batch": 62500,
+               "batches_per_second": null,
+               "compression": null,
+               "encoding": "dictionary",
+               "columns_to_encode": [
+                  "channel"
+               ]
+            }
+         ],
+         "name": "maxbps_raw_62.5k_unbuffered_enc_all",
+         "node_config": "maxbps_raw_62.5k_unbuffered_enc_all"
+      },
+      {
+         "included_nodes": [
+            0
+         ],
+         "iterations": 3,
+         "overridden_params": [
+            {
+               "tuples_per_batch": 62500,
+               "batches_per_second": null,
+               "compression": "lz4",
+               "encoding": null
+            }
+         ],
+         "name": "maxbps_lz4_62.5k_unbuffered_comp_all",
+         "node_config": "maxbps_lz4_62.5k_unbuffered_comp_all"
+      },
+      {
+         "included_nodes": [
+            0
+         ],
+         "iterations": 3,
+         "overridden_params": [
+            {
+               "tuples_per_batch": 62500,
+               "batches_per_second": null,
+               "compression": "lz4",
+               "encoding": "dictionary",
+               "columns_to_encode": [
+                  "channel"
+               ]
+            }
+         ],
+         "name": "maxbps_lz4_62.5k_unbuffered_comp_enc_all",
+         "node_config": "maxbps_lz4_62.5k_unbuffered_comp_enc_all"
+      },
+      {
+         "included_nodes": [
+            0
+         ],
+         "iterations": 3,
+         "overridden_params": [
+            {
+               "tuples_per_batch": 62500,
+               "batches_per_second": null,
+               "compression": "zstd",
+               "encoding": null
+            }
+         ],
+         "name": "maxbps_zstd_62.5k_unbuffered_comp_all",
+         "node_config": "maxbps_zstd_62.5k_unbuffered_comp_all"
+      },
+      {
+         "included_nodes": [
+            0
+         ],
+         "iterations": 3,
+         "overridden_params": [
+            {
+               "tuples_per_batch": 62500,
+               "batches_per_second": null,
+               "compression": "zstd",
+               "encoding": "dictionary",
+               "columns_to_encode": [
+                  "channel"
+               ]
+            }
+         ],
+         "name": "maxbps_zstd_62.5k_unbuffered_comp_enc_all",
+         "node_config": "maxbps_zstd_62.5k_unbuffered_comp_enc_all"
+      },
+      {
+         "included_nodes": [
+            0
+         ],
+         "iterations": 3,
+         "overridden_params": [
+            {
+               "tuples_per_batch": 125000,
+               "batches_per_second": null,
+               "compression": null,
+               "encoding": null
+            }
+         ],
+         "name": "maxbps_raw_125k_unbuffered_none_all",
+         "node_config": "maxbps_raw_125k_unbuffered_none_all"
+      },
+      {
+         "included_nodes": [
+            0
+         ],
+         "iterations": 3,
+         "overridden_params": [
+            {
+               "tuples_per_batch": 125000,
+               "batches_per_second": null,
+               "compression": null,
+               "encoding": "dictionary",
+               "columns_to_encode": [
+                  "channel"
+               ]
+            }
+         ],
+         "name": "maxbps_raw_125k_unbuffered_enc_all",
+         "node_config": "maxbps_raw_125k_unbuffered_enc_all"
+      },
+      {
+         "included_nodes": [
+            0
+         ],
+         "iterations": 3,
+         "overridden_params": [
+            {
+               "tuples_per_batch": 125000,
+               "batches_per_second": null,
+               "compression": "lz4",
+               "encoding": null
+            }
+         ],
+         "name": "maxbps_lz4_125k_unbuffered_comp_all",
+         "node_config": "maxbps_lz4_125k_unbuffered_comp_all"
+      },
+      {
+         "included_nodes": [
+            0
+         ],
+         "iterations": 3,
+         "overridden_params": [
+            {
+               "tuples_per_batch": 125000,
+               "batches_per_second": null,
+               "compression": "lz4",
+               "encoding": "dictionary",
+               "columns_to_encode": [
+                  "channel"
+               ]
+            }
+         ],
+         "name": "maxbps_lz4_125k_unbuffered_comp_enc_all",
+         "node_config": "maxbps_lz4_125k_unbuffered_comp_enc_all"
+      },
+      {
+         "included_nodes": [
+            0
+         ],
+         "iterations": 3,
+         "overridden_params": [
+            {
+               "tuples_per_batch": 125000,
+               "batches_per_second": null,
+               "compression": "zstd",
+               "encoding": null
+            }
+         ],
+         "name": "maxbps_zstd_125k_unbuffered_comp_all",
+         "node_config": "maxbps_zstd_125k_unbuffered_comp_all"
+      },
+      {
+         "included_nodes": [
+            0
+         ],
+         "iterations": 3,
+         "overridden_params": [
+            {
+               "tuples_per_batch": 125000,
+               "batches_per_second": null,
+               "compression": "zstd",
+               "encoding": "dictionary",
+               "columns_to_encode": [
+                  "channel"
+               ]
+            }
+         ],
+         "name": "maxbps_zstd_125k_unbuffered_comp_enc_all",
+         "node_config": "maxbps_zstd_125k_unbuffered_comp_enc_all"
+      }
+   ],
+   "cluster_nodes": [
+      {
+         "node_type": "sink",
+         "server_address": "192.168.2.111:8027"
+      }
+   ]
+}

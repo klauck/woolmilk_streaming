@@ -1,0 +1,69 @@
+{
+   "experiment": "scale-1-1",
+   "created": "2026-12-04",
+   "dataset": {
+      "variant": "no_extra_url",
+      "stream": "nexmark_bid",
+      "columns": [
+         "auction",
+         "bidder",
+         "price",
+         "channel",
+         "date_time"
+      ],
+      "bytes_per_tuple_uncompressed_ipc": 45,
+      "tuples_per_source": 20000000,
+      "node_folder": "woolmilk/input_data_v2_nourl/",
+      "generator": "local-scripts/generate_v2_chunks.py: one continuous nexmark stream split into 10M chunks, date_time continuous from 1785180000000 (+1 per row)",
+      "files": {
+         "nexmark_bid_20000000_0_1.parquet": {
+            "rows": "0 - 20,000,000",
+            "sha256": "ae5acbd317e25ecd611a5c97ecbb0258771abb0e22b6f62868f75db26e0549e8",
+            "bytes": 369349822
+         }
+      }
+   },
+   "placement": {
+      "cubes": [
+         "PICO3-C (.110-.114)"
+      ],
+      "rule": "experiment owns these cubes exclusively; no other experiment runs in them",
+      "nodes": [
+         {
+            "source": "192.168.2.110:8007",
+            "offset": 0,
+            "processing": null,
+            "sink": "192.168.2.111:8027"
+         }
+      ],
+      "senders_per_sink": {
+         "192.168.2.111:8027": 1
+      }
+   },
+   "sweep": {
+      "compression": [
+         "raw",
+         "lz4",
+         "zstd"
+      ],
+      "encoding": [
+         "none",
+         "dictionary(channel)"
+      ],
+      "tuples_per_batch": [
+         25000,
+         62500,
+         125000
+      ],
+      "use_buffering": "n/a (no processing node)",
+      "batches_per_second": "max (null)",
+      "filters": {},
+      "iterations": 3,
+      "experiments": 18
+   },
+   "network": {
+      "link": "1 Gbit/s per node and per inter-cube link (~941 Mbit/s, ~118 MB/s measured)",
+      "sink_rule": "senders into one sink share its 1G; keep rate ~= 1/senders fills it at raw"
+   },
+   "sink_result_folder": null
+}
