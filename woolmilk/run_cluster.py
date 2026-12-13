@@ -1,6 +1,7 @@
 import argparse
 import json
 import shlex
+import signal
 import subprocess
 import sys
 import time
@@ -54,6 +55,7 @@ class SourceNode:
     tuples_per_batch: int
     server_address: Optional[str] = None
     step: int = -1
+    offset: int = 0
     deployment_server: Optional[str] = "127.0.0.1"
     store_input: Optional[bool] = False
     input_folder: Optional[str] = None
@@ -331,6 +333,8 @@ class DeploymentRunner:
                 str(source_node.tuples_per_batch),
                 "--step",
                 str(source_node.step),
+                "--offset",
+                str(source_node.offset),
                 "--overall-tuples",
                 str(source_node.overall_tuples),
                 "--processing-nodes",
@@ -523,6 +527,11 @@ if __name__ == "__main__":
         "--local-results-dir",
         help="Local directory to store copied logs from remote servers",
     )
+    parser.add_argument(
+        "--headless",
+        action="store_true",
+        help="Start the cluster and hold until signalled, instead of prompting for input",
+    )
 
     args = parser.parse_args()
 
@@ -547,9 +556,23 @@ if __name__ == "__main__":
         local_log_dir=args.local_log_dir if args.local_log_dir else None,
         local_results_dir=args.local_results_dir if args.local_results_dir else None,
     )
-    runner.deploy_and_wait()
+    if args.headless:
+        runner.deploy()
+        wait_until_status(config.sink_nodes, NodeStatus.IDLE)
+        wait_until_status(config.processing_nodes, NodeStatus.IDLE)
 
-    time.sleep(2)
-    print("Press any key to exit")
-    input()
-    runner.cleanup()
+        def _stop(*_):
+            runner.cleanup()
+            sys.exit(0)
+
+        signal.signal(signal.SIGTERM, _stop)
+        signal.signal(signal.SIGINT, _stop)
+        print("Headless: cluster up, holding until signalled")
+        signal.pause()
+    else:
+        runner.deploy_and_wait()
+
+        time.sleep(2)
+        print("Press any key to exit")
+        input()
+        runner.cleanup()
