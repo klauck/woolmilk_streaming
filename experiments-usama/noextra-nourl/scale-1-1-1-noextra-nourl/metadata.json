@@ -1,8 +1,8 @@
 {
    "experiment": "scale-1-1-1",
-   "created": "2026-12-04",
+   "created": "2026-12-13",
    "dataset": {
-      "variant": "no_extra_url",
+      "variant": "no_extra_no_url",
       "stream": "nexmark_bid",
       "columns": [
          "auction",
@@ -13,8 +13,8 @@
       ],
       "bytes_per_tuple_uncompressed_ipc": 45,
       "tuples_per_source": 20000000,
-      "node_folder": "woolmilk/input_data_v2_nourl/",
-      "generator": "local-scripts/generate_v2_chunks.py: one continuous nexmark stream split into 10M chunks, date_time continuous from 1785180000000 (+1 per row)",
+      "node_folder": "woolmilk/input_data_v3_nourl/",
+      "generator": "playground/generate_bids.py: one file per dataset, every source reads the same file (offset 0, step 1), date_time from 1785180000000 (+1 per row)",
       "files": {
          "nexmark_bid_20000000_0_1.parquet": {
             "rows": "0 - 20,000,000",
@@ -25,19 +25,19 @@
    },
    "placement": {
       "cubes": [
-         "PICO1-B (.65-.69)"
+         "PICO2-A (.80-.84)"
       ],
       "rule": "experiment owns these cubes exclusively; no other experiment runs in them",
       "nodes": [
          {
-            "source": "192.168.2.65:8007",
+            "source": "192.168.2.80:8007",
             "offset": 0,
-            "processing": "192.168.2.66:8017",
-            "sink": "192.168.2.68:8027"
+            "processing": "192.168.2.81:8017",
+            "sink": "192.168.2.82:8027"
          }
       ],
       "senders_per_sink": {
-         "192.168.2.68:8027": 1
+         "192.168.2.82:8027": 1
       }
    },
    "sweep": {
@@ -51,8 +51,9 @@
          "dictionary(channel)"
       ],
       "tuples_per_batch": [
+         10000,
          25000,
-         62500,
+         50000,
          125000
       ],
       "use_buffering": [
@@ -79,7 +80,7 @@
          }
       },
       "iterations": 3,
-      "experiments": 144
+      "experiments": 192
    },
    "network": {
       "link": "1 Gbit/s per node and per inter-cube link (~941 Mbit/s, ~118 MB/s measured)",

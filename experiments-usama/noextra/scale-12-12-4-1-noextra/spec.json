@@ -1,0 +1,443 @@
+{
+ "nodes": {
+  "s1": {
+   "type": "source",
+   "addr": "192.168.2.60:8007"
+  },
+  "s2": {
+   "type": "source",
+   "addr": "192.168.2.62:8007"
+  },
+  "s3": {
+   "type": "source",
+   "addr": "192.168.2.65:8007"
+  },
+  "s4": {
+   "type": "source",
+   "addr": "192.168.2.67:8007"
+  },
+  "s5": {
+   "type": "source",
+   "addr": "192.168.2.70:8007"
+  },
+  "s6": {
+   "type": "source",
+   "addr": "192.168.2.72:8007"
+  },
+  "s7": {
+   "type": "source",
+   "addr": "192.168.2.80:8007"
+  },
+  "s8": {
+   "type": "source",
+   "addr": "192.168.2.82:8007"
+  },
+  "s9": {
+   "type": "source",
+   "addr": "192.168.2.85:8007"
+  },
+  "s10": {
+   "type": "source",
+   "addr": "192.168.2.87:8007"
+  },
+  "s11": {
+   "type": "source",
+   "addr": "192.168.2.90:8007"
+  },
+  "s12": {
+   "type": "source",
+   "addr": "192.168.2.92:8007"
+  },
+  "p1": {
+   "type": "processing",
+   "addr": "192.168.2.61:8017"
+  },
+  "p2": {
+   "type": "processing",
+   "addr": "192.168.2.63:8017"
+  },
+  "p3": {
+   "type": "processing",
+   "addr": "192.168.2.66:8017"
+  },
+  "p4": {
+   "type": "processing",
+   "addr": "192.168.2.68:8017"
+  },
+  "p5": {
+   "type": "processing",
+   "addr": "192.168.2.71:8017"
+  },
+  "p6": {
+   "type": "processing",
+   "addr": "192.168.2.73:8017"
+  },
+  "p7": {
+   "type": "processing",
+   "addr": "192.168.2.81:8017"
+  },
+  "p8": {
+   "type": "processing",
+   "addr": "192.168.2.83:8017"
+  },
+  "p9": {
+   "type": "processing",
+   "addr": "192.168.2.86:8017"
+  },
+  "p10": {
+   "type": "processing",
+   "addr": "192.168.2.88:8017"
+  },
+  "p11": {
+   "type": "processing",
+   "addr": "192.168.2.91:8017"
+  },
+  "p12": {
+   "type": "processing",
+   "addr": "192.168.2.93:8017"
+  },
+  "q1": {
+   "type": "processing",
+   "addr": "192.168.2.64:8017"
+  },
+  "q2": {
+   "type": "processing",
+   "addr": "192.168.2.69:8017"
+  },
+  "q3": {
+   "type": "processing",
+   "addr": "192.168.2.84:8017"
+  },
+  "q4": {
+   "type": "processing",
+   "addr": "192.168.2.89:8017"
+  },
+  "sn1": {
+   "type": "sink",
+   "addr": "192.168.2.42:8027"
+  }
+ },
+ "topology": [
+  "s1 -> p1",
+  "s2 -> p2",
+  "s3 -> p3",
+  "s4 -> p4",
+  "s5 -> p5",
+  "s6 -> p6",
+  "s7 -> p7",
+  "s8 -> p8",
+  "s9 -> p9",
+  "s10 -> p10",
+  "s11 -> p11",
+  "s12 -> p12",
+  "p1 -> q1",
+  "p2 -> q1",
+  "p3 -> q1",
+  "p4 -> q2",
+  "p5 -> q2",
+  "p6 -> q2",
+  "p7 -> q3",
+  "p8 -> q3",
+  "p9 -> q3",
+  "p10 -> q4",
+  "p11 -> q4",
+  "p12 -> q4",
+  "q1 -> sn1",
+  "q2 -> sn1",
+  "q3 -> sn1",
+  "q4 -> sn1"
+ ],
+ "settings": {
+  "stream": "nexmark_bid",
+  "overall_tuples": 10000000,
+  "tuples_per_batch": 10000,
+  "batches_per_second": null,
+  "columns_to_encode": [
+   "url"
+  ],
+  "result_folder": null,
+  "input_folder": "input_data_v3",
+  "store_input": false,
+  "offset_step": 0,
+  "generator_executable": "nexmark",
+  "iterations": 3
+ },
+ "query_result_schema": {
+  "fields": [
+   {
+    "name": "auction",
+    "type": "int64"
+   },
+   {
+    "name": "bidder",
+    "type": "int64"
+   },
+   {
+    "name": "price",
+    "type": "int64"
+   },
+   {
+    "name": "channel",
+    "type": "string"
+   },
+   {
+    "name": "url",
+    "type": "string"
+   },
+   {
+    "name": "date_time",
+    "type": "int64"
+   }
+  ]
+ },
+ "remote_servers": {
+  "192.168.2.42": {
+   "username": "picocluster",
+   "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+   "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+  },
+  "192.168.2.60": {
+   "username": "picocluster",
+   "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+   "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+  },
+  "192.168.2.61": {
+   "username": "picocluster",
+   "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+   "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+  },
+  "192.168.2.62": {
+   "username": "picocluster",
+   "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+   "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+  },
+  "192.168.2.63": {
+   "username": "picocluster",
+   "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+   "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+  },
+  "192.168.2.64": {
+   "username": "picocluster",
+   "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+   "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+  },
+  "192.168.2.65": {
+   "username": "picocluster",
+   "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+   "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+  },
+  "192.168.2.66": {
+   "username": "picocluster",
+   "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+   "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+  },
+  "192.168.2.67": {
+   "username": "picocluster",
+   "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+   "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+  },
+  "192.168.2.68": {
+   "username": "picocluster",
+   "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+   "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+  },
+  "192.168.2.69": {
+   "username": "picocluster",
+   "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+   "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+  },
+  "192.168.2.70": {
+   "username": "picocluster",
+   "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+   "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+  },
+  "192.168.2.71": {
+   "username": "picocluster",
+   "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+   "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+  },
+  "192.168.2.72": {
+   "username": "picocluster",
+   "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+   "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+  },
+  "192.168.2.73": {
+   "username": "picocluster",
+   "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+   "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+  },
+  "192.168.2.80": {
+   "username": "picocluster",
+   "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+   "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+  },
+  "192.168.2.81": {
+   "username": "picocluster",
+   "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+   "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+  },
+  "192.168.2.82": {
+   "username": "picocluster",
+   "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+   "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+  },
+  "192.168.2.83": {
+   "username": "picocluster",
+   "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+   "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+  },
+  "192.168.2.84": {
+   "username": "picocluster",
+   "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+   "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+  },
+  "192.168.2.85": {
+   "username": "picocluster",
+   "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+   "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+  },
+  "192.168.2.86": {
+   "username": "picocluster",
+   "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+   "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+  },
+  "192.168.2.87": {
+   "username": "picocluster",
+   "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+   "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+  },
+  "192.168.2.88": {
+   "username": "picocluster",
+   "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+   "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+  },
+  "192.168.2.89": {
+   "username": "picocluster",
+   "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+   "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+  },
+  "192.168.2.90": {
+   "username": "picocluster",
+   "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+   "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+  },
+  "192.168.2.91": {
+   "username": "picocluster",
+   "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+   "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+  },
+  "192.168.2.92": {
+   "username": "picocluster",
+   "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+   "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+  },
+  "192.168.2.93": {
+   "username": "picocluster",
+   "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+   "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+  }
+ },
+ "batch_bps_matrix": [
+  [
+   10000,
+   null
+  ],
+  [
+   25000,
+   null
+  ],
+  [
+   50000,
+   null
+  ]
+ ],
+ "opt_modes": [
+  {
+   "comp": null,
+   "enc": null,
+   "buffering": true
+  },
+  {
+   "comp": null,
+   "enc": null,
+   "buffering": false
+  },
+  {
+   "comp": null,
+   "enc": "dictionary",
+   "buffering": true
+  },
+  {
+   "comp": null,
+   "enc": "dictionary",
+   "buffering": false
+  },
+  {
+   "comp": "lz4",
+   "enc": null,
+   "buffering": true
+  },
+  {
+   "comp": "lz4",
+   "enc": null,
+   "buffering": false
+  },
+  {
+   "comp": "lz4",
+   "enc": "dictionary",
+   "buffering": true
+  },
+  {
+   "comp": "lz4",
+   "enc": "dictionary",
+   "buffering": false
+  },
+  {
+   "comp": "zstd",
+   "enc": null,
+   "buffering": true
+  },
+  {
+   "comp": "zstd",
+   "enc": null,
+   "buffering": false
+  },
+  {
+   "comp": "zstd",
+   "enc": "dictionary",
+   "buffering": true
+  },
+  {
+   "comp": "zstd",
+   "enc": "dictionary",
+   "buffering": false
+  }
+ ],
+ "queries": [
+  [
+   "all",
+   "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
+   "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data"
+  ],
+  [
+   "gtH",
+   "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data WHERE channel > 'H'",
+   "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data"
+  ],
+  [
+   "ltGdt4",
+   "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data WHERE channel < 'G'",
+   "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data WHERE date_time % 4 = 0"
+  ],
+  [
+   "ltB",
+   "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data WHERE channel < 'B'",
+   "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data"
+  ],
+  [
+   "gtz",
+   "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data WHERE channel > 'z'",
+   "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data"
+  ]
+ ]
+}

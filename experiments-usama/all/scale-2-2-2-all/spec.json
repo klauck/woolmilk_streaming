@@ -4,21 +4,21 @@
          "type": "source",
          "addr": "192.168.2.100:8007"
       },
-      "s2": {
-         "type": "source",
-         "addr": "192.168.2.105:8007"
-      },
       "p1": {
          "type": "processing",
          "addr": "192.168.2.101:8017"
       },
-      "p2": {
-         "type": "processing",
-         "addr": "192.168.2.106:8017"
-      },
       "sn1": {
          "type": "sink",
          "addr": "192.168.2.103:8027"
+      },
+      "s2": {
+         "type": "source",
+         "addr": "192.168.2.105:8007"
+      },
+      "p2": {
+         "type": "processing",
+         "addr": "192.168.2.106:8017"
       },
       "sn2": {
          "type": "sink",
@@ -34,15 +34,15 @@
    "settings": {
       "stream": "nexmark_bid",
       "overall_tuples": 5000000,
-      "tuples_per_batch": 5000,
+      "tuples_per_batch": 10000,
       "batches_per_second": null,
       "columns_to_encode": [
          "url"
       ],
       "result_folder": null,
-      "input_folder": "input_data_v2_all",
+      "input_folder": "input_data_v3_all",
       "store_input": false,
-      "offset_step": 5000000,
+      "offset_step": 0,
       "generator_executable": "nexmark",
       "iterations": 3
    },
@@ -112,15 +112,19 @@
    },
    "batch_bps_matrix": [
       [
-         5000,
-         null
-      ],
-      [
-         12500,
+         10000,
          null
       ],
       [
          25000,
+         null
+      ],
+      [
+         31250,
+         null
+      ],
+      [
+         50000,
          null
       ]
    ],

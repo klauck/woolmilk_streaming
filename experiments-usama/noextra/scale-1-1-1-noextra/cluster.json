@@ -1,17 +1,17 @@
 {
    "config": {
       "remote_servers": {
-         "192.168.2.65": {
+         "192.168.2.60": {
             "username": "picocluster",
             "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
             "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
          },
-         "192.168.2.66": {
+         "192.168.2.61": {
             "username": "picocluster",
             "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
             "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
          },
-         "192.168.2.68": {
+         "192.168.2.62": {
             "username": "picocluster",
             "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
             "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
@@ -20,14 +20,14 @@
    },
    "sink_nodes": [
       {
-         "server_address": "192.168.2.68:8027",
+         "server_address": "192.168.2.62:8027",
          "result_folder": null
       }
    ],
    "processing_nodes": [
       {
-         "server_address": "192.168.2.66:8017",
-         "forward_node": "192.168.2.68:8027"
+         "server_address": "192.168.2.61:8017",
+         "forward_node": "192.168.2.62:8027"
       }
    ]
 }

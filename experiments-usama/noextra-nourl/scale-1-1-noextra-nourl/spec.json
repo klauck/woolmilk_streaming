@@ -2,11 +2,11 @@
    "nodes": {
       "s1": {
          "type": "source",
-         "addr": "192.168.2.110:8007"
+         "addr": "192.168.2.80:8007"
       },
       "sn1": {
          "type": "sink",
-         "addr": "192.168.2.111:8027"
+         "addr": "192.168.2.81:8027"
       }
    },
    "topology": [
@@ -15,13 +15,13 @@
    "settings": {
       "stream": "nexmark_bid",
       "overall_tuples": 20000000,
-      "tuples_per_batch": 25000,
+      "tuples_per_batch": 10000,
       "batches_per_second": null,
       "columns_to_encode": [
          "channel"
       ],
       "result_folder": null,
-      "input_folder": "input_data_v2_nourl",
+      "input_folder": "input_data_v3_nourl",
       "store_input": false,
       "offset_step": 0,
       "generator_executable": "nexmark",
@@ -29,12 +29,12 @@
    },
    "query_result_schema": null,
    "remote_servers": {
-      "192.168.2.110": {
+      "192.168.2.80": {
          "username": "picocluster",
          "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
          "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
       },
-      "192.168.2.111": {
+      "192.168.2.81": {
          "username": "picocluster",
          "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
          "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
@@ -42,11 +42,15 @@
    },
    "batch_bps_matrix": [
       [
+         10000,
+         null
+      ],
+      [
          25000,
          null
       ],
       [
-         62500,
+         50000,
          null
       ],
       [

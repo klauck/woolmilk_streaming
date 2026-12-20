@@ -2,15 +2,15 @@
    "nodes": {
       "s1": {
          "type": "source",
-         "addr": "192.168.2.65:8007"
+         "addr": "192.168.2.60:8007"
       },
       "p1": {
          "type": "processing",
-         "addr": "192.168.2.66:8017"
+         "addr": "192.168.2.61:8017"
       },
       "sn1": {
          "type": "sink",
-         "addr": "192.168.2.68:8027"
+         "addr": "192.168.2.62:8027"
       }
    },
    "topology": [
@@ -26,7 +26,7 @@
          "url"
       ],
       "result_folder": null,
-      "input_folder": "input_data_v2",
+      "input_folder": "input_data_v3",
       "store_input": false,
       "offset_step": 0,
       "generator_executable": "nexmark",
@@ -61,17 +61,17 @@
       ]
    },
    "remote_servers": {
-      "192.168.2.65": {
+      "192.168.2.60": {
          "username": "picocluster",
          "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
          "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
       },
-      "192.168.2.66": {
+      "192.168.2.61": {
          "username": "picocluster",
          "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
          "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
       },
-      "192.168.2.68": {
+      "192.168.2.62": {
          "username": "picocluster",
          "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
          "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"

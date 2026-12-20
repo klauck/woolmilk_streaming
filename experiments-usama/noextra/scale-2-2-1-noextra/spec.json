@@ -4,13 +4,13 @@
          "type": "source",
          "addr": "192.168.2.60:8007"
       },
-      "s2": {
-         "type": "source",
-         "addr": "192.168.2.62:8007"
-      },
       "p1": {
          "type": "processing",
          "addr": "192.168.2.61:8017"
+      },
+      "s2": {
+         "type": "source",
+         "addr": "192.168.2.62:8007"
       },
       "p2": {
          "type": "processing",
@@ -36,9 +36,9 @@
          "url"
       ],
       "result_folder": null,
-      "input_folder": "input_data_v2",
+      "input_folder": "input_data_v3",
       "store_input": false,
-      "offset_step": 10000000,
+      "offset_step": 0,
       "generator_executable": "nexmark",
       "iterations": 3
    },
@@ -175,6 +175,10 @@
    ],
    "queries": [
       [
+         "all",
+         "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data"
+      ],
+      [
          "gtH",
          "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data WHERE channel > 'H'"
       ],
@@ -185,10 +189,6 @@
       [
          "gtz",
          "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data WHERE channel > 'z'"
-      ],
-      [
-         "all",
-         "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data"
       ]
    ]
 }

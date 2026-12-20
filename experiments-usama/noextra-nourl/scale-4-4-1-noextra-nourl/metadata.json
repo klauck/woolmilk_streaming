@@ -1,8 +1,8 @@
 {
    "experiment": "scale-4-4-1",
-   "created": "2026-12-04",
+   "created": "2026-12-13",
    "dataset": {
-      "variant": "no_extra_url",
+      "variant": "no_extra_no_url",
       "stream": "nexmark_bid",
       "columns": [
          "auction",
@@ -13,65 +13,50 @@
       ],
       "bytes_per_tuple_uncompressed_ipc": 45,
       "tuples_per_source": 20000000,
-      "node_folder": "woolmilk/input_data_v2_nourl/",
-      "generator": "local-scripts/generate_v2_chunks.py: one continuous nexmark stream split into 10M chunks, date_time continuous from 1785180000000 (+1 per row)",
+      "node_folder": "woolmilk/input_data_v3_nourl/",
+      "generator": "playground/generate_bids.py: one file per dataset, every source reads the same file (offset 0, step 1), date_time from 1785180000000 (+1 per row)",
       "files": {
          "nexmark_bid_20000000_0_1.parquet": {
             "rows": "0 - 20,000,000",
             "sha256": "ae5acbd317e25ecd611a5c97ecbb0258771abb0e22b6f62868f75db26e0549e8",
             "bytes": 369349822
-         },
-         "nexmark_bid_20000000_20000000_1.parquet": {
-            "rows": "20,000,000 - 40,000,000",
-            "sha256": "187549bf2418630a747776981c4982d0ffeac62b5007037f704dcf56ede91cc9",
-            "bytes": 369353321
-         },
-         "nexmark_bid_20000000_40000000_1.parquet": {
-            "rows": "40,000,000 - 60,000,000",
-            "sha256": "e0dcdcf5cc8653349b21d5be9380c3f429fd1c0c9e5e74a6972bd58c5ae31fc0",
-            "bytes": 369376705
-         },
-         "nexmark_bid_20000000_60000000_1.parquet": {
-            "rows": "60,000,000 - 80,000,000",
-            "sha256": "070948b4a4880af58e729de2cfdcf5c8d52150d6d8d09c7a42cd406a824d0cd2",
-            "bytes": 369368852
          }
       }
    },
    "placement": {
       "cubes": [
-         "PICO2-C (.90-.94)",
-         "PICO2-D (.95-.99)"
+         "PICO2-A (.80-.84)",
+         "PICO2-B (.85-.89)"
       ],
       "rule": "experiment owns these cubes exclusively; no other experiment runs in them",
       "nodes": [
          {
-            "source": "192.168.2.90:8007",
+            "source": "192.168.2.80:8007",
             "offset": 0,
-            "processing": "192.168.2.91:8017",
-            "sink": "192.168.2.94:8027"
+            "processing": "192.168.2.81:8017",
+            "sink": "192.168.2.84:8027"
          },
          {
-            "source": "192.168.2.92:8007",
-            "offset": 20000000,
-            "processing": "192.168.2.93:8017",
-            "sink": "192.168.2.94:8027"
+            "source": "192.168.2.82:8007",
+            "offset": 0,
+            "processing": "192.168.2.83:8017",
+            "sink": "192.168.2.84:8027"
          },
          {
-            "source": "192.168.2.95:8007",
-            "offset": 40000000,
-            "processing": "192.168.2.96:8017",
-            "sink": "192.168.2.94:8027"
+            "source": "192.168.2.85:8007",
+            "offset": 0,
+            "processing": "192.168.2.86:8017",
+            "sink": "192.168.2.84:8027"
          },
          {
-            "source": "192.168.2.97:8007",
-            "offset": 60000000,
-            "processing": "192.168.2.98:8017",
-            "sink": "192.168.2.94:8027"
+            "source": "192.168.2.87:8007",
+            "offset": 0,
+            "processing": "192.168.2.88:8017",
+            "sink": "192.168.2.84:8027"
          }
       ],
       "senders_per_sink": {
-         "192.168.2.94:8027": 4
+         "192.168.2.84:8027": 4
       }
    },
    "sweep": {
@@ -85,8 +70,9 @@
          "dictionary(channel)"
       ],
       "tuples_per_batch": [
+         10000,
          25000,
-         62500,
+         50000,
          125000
       ],
       "use_buffering": [
@@ -95,6 +81,14 @@
       ],
       "batches_per_second": "max (null)",
       "filters": {
+         "all": {
+            "where": "none",
+            "rows_kept": "100%"
+         },
+         "gtH": {
+            "where": "WHERE channel > 'H'",
+            "rows_kept": "50%"
+         },
          "ltC": {
             "where": "WHERE channel < 'C'",
             "rows_kept": "25%"
@@ -106,14 +100,10 @@
          "gtz": {
             "where": "WHERE channel > 'z'",
             "rows_kept": "0%"
-         },
-         "all": {
-            "where": "none",
-            "rows_kept": "100%"
          }
       },
       "iterations": 3,
-      "experiments": 144
+      "experiments": 240
    },
    "network": {
       "link": "1 Gbit/s per node and per inter-cube link (~941 Mbit/s, ~118 MB/s measured)",

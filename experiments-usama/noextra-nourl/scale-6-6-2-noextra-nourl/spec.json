@@ -74,15 +74,15 @@
    "settings": {
       "stream": "nexmark_bid",
       "overall_tuples": 20000000,
-      "tuples_per_batch": 25000,
+      "tuples_per_batch": 10000,
       "batches_per_second": null,
       "columns_to_encode": [
          "channel"
       ],
       "result_folder": null,
-      "input_folder": "input_data_v2_nourl",
+      "input_folder": "input_data_v3_nourl",
       "store_input": false,
-      "offset_step": 20000000,
+      "offset_step": 0,
       "generator_executable": "nexmark",
       "iterations": 3
    },
@@ -116,22 +116,7 @@
          "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
          "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
       },
-      "192.168.2.81": {
-         "username": "picocluster",
-         "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
-         "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
-      },
       "192.168.2.82": {
-         "username": "picocluster",
-         "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
-         "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
-      },
-      "192.168.2.83": {
-         "username": "picocluster",
-         "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
-         "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
-      },
-      "192.168.2.84": {
          "username": "picocluster",
          "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
          "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
@@ -141,22 +126,7 @@
          "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
          "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
       },
-      "192.168.2.86": {
-         "username": "picocluster",
-         "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
-         "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
-      },
       "192.168.2.87": {
-         "username": "picocluster",
-         "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
-         "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
-      },
-      "192.168.2.88": {
-         "username": "picocluster",
-         "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
-         "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
-      },
-      "192.168.2.89": {
          "username": "picocluster",
          "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
          "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
@@ -166,12 +136,32 @@
          "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
          "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
       },
-      "192.168.2.91": {
+      "192.168.2.92": {
          "username": "picocluster",
          "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
          "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
       },
-      "192.168.2.92": {
+      "192.168.2.81": {
+         "username": "picocluster",
+         "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+         "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+      },
+      "192.168.2.83": {
+         "username": "picocluster",
+         "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+         "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+      },
+      "192.168.2.86": {
+         "username": "picocluster",
+         "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+         "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+      },
+      "192.168.2.88": {
+         "username": "picocluster",
+         "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+         "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+      },
+      "192.168.2.91": {
          "username": "picocluster",
          "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
          "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
@@ -180,15 +170,29 @@
          "username": "picocluster",
          "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
          "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+      },
+      "192.168.2.84": {
+         "username": "picocluster",
+         "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+         "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
+      },
+      "192.168.2.89": {
+         "username": "picocluster",
+         "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
+         "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
       }
    },
    "batch_bps_matrix": [
+      [
+         10000,
+         null
+      ],
       [
          25000,
          null
       ],
       [
-         62500,
+         50000,
          null
       ],
       [
@@ -262,6 +266,10 @@
       [
          "all",
          "SELECT auction, bidder, price, channel, date_time FROM nexmark_data"
+      ],
+      [
+         "gtH",
+         "SELECT auction, bidder, price, channel, date_time FROM nexmark_data WHERE channel > 'H'"
       ],
       [
          "ltG",

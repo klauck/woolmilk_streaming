@@ -1,17 +1,17 @@
 {
    "config": {
       "remote_servers": {
-         "192.168.2.65": {
+         "192.168.2.60": {
             "username": "picocluster",
             "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
             "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
          },
-         "192.168.2.66": {
+         "192.168.2.61": {
             "username": "picocluster",
             "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
             "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
          },
-         "192.168.2.68": {
+         "192.168.2.62": {
             "username": "picocluster",
             "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
             "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
@@ -21,15 +21,15 @@
    "source_nodes": [
       {
          "processing_nodes": [
-            "192.168.2.66:8017"
+            "192.168.2.61:8017"
          ],
          "stream": "nexmark_bid",
          "overall_tuples": 10000000,
          "tuples_per_batch": 10000,
-         "server_address": "192.168.2.65:8007",
-         "deployment_server": "192.168.2.65",
+         "server_address": "192.168.2.60:8007",
+         "deployment_server": "192.168.2.60",
          "generator_executable": "nexmark",
-         "input_folder": "input_data_v2",
+         "input_folder": "input_data_v3",
          "store_input": false,
          "step": 1,
          "offset": 0
@@ -37,7 +37,7 @@
    ],
    "node_configs": {
       "maxbps_raw_10k_buffered_none_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": null,
             "use_buffering": true,
@@ -74,7 +74,7 @@
          }
       },
       "maxbps_raw_10k_buffered_none_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": null,
             "use_buffering": true,
@@ -111,7 +111,7 @@
          }
       },
       "maxbps_raw_10k_buffered_none_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": null,
             "use_buffering": true,
@@ -148,7 +148,7 @@
          }
       },
       "maxbps_raw_10k_buffered_none_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": null,
             "use_buffering": true,
@@ -185,7 +185,7 @@
          }
       },
       "maxbps_raw_10k_unbuffered_none_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": null,
             "use_buffering": false,
@@ -222,7 +222,7 @@
          }
       },
       "maxbps_raw_10k_unbuffered_none_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": null,
             "use_buffering": false,
@@ -259,7 +259,7 @@
          }
       },
       "maxbps_raw_10k_unbuffered_none_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": null,
             "use_buffering": false,
@@ -296,7 +296,7 @@
          }
       },
       "maxbps_raw_10k_unbuffered_none_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": null,
             "use_buffering": false,
@@ -333,7 +333,7 @@
          }
       },
       "maxbps_raw_10k_buffered_enc_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": "dictionary",
             "use_buffering": true,
@@ -373,7 +373,7 @@
          }
       },
       "maxbps_raw_10k_buffered_enc_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": "dictionary",
             "use_buffering": true,
@@ -413,7 +413,7 @@
          }
       },
       "maxbps_raw_10k_buffered_enc_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": "dictionary",
             "use_buffering": true,
@@ -453,7 +453,7 @@
          }
       },
       "maxbps_raw_10k_buffered_enc_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": "dictionary",
             "use_buffering": true,
@@ -493,7 +493,7 @@
          }
       },
       "maxbps_raw_10k_unbuffered_enc_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": "dictionary",
             "use_buffering": false,
@@ -533,7 +533,7 @@
          }
       },
       "maxbps_raw_10k_unbuffered_enc_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": "dictionary",
             "use_buffering": false,
@@ -573,7 +573,7 @@
          }
       },
       "maxbps_raw_10k_unbuffered_enc_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": "dictionary",
             "use_buffering": false,
@@ -613,7 +613,7 @@
          }
       },
       "maxbps_raw_10k_unbuffered_enc_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": "dictionary",
             "use_buffering": false,
@@ -653,7 +653,7 @@
          }
       },
       "maxbps_lz4_10k_buffered_comp_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": null,
             "use_buffering": true,
@@ -690,7 +690,7 @@
          }
       },
       "maxbps_lz4_10k_buffered_comp_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": null,
             "use_buffering": true,
@@ -727,7 +727,7 @@
          }
       },
       "maxbps_lz4_10k_buffered_comp_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": null,
             "use_buffering": true,
@@ -764,7 +764,7 @@
          }
       },
       "maxbps_lz4_10k_buffered_comp_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": null,
             "use_buffering": true,
@@ -801,7 +801,7 @@
          }
       },
       "maxbps_lz4_10k_unbuffered_comp_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": null,
             "use_buffering": false,
@@ -838,7 +838,7 @@
          }
       },
       "maxbps_lz4_10k_unbuffered_comp_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": null,
             "use_buffering": false,
@@ -875,7 +875,7 @@
          }
       },
       "maxbps_lz4_10k_unbuffered_comp_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": null,
             "use_buffering": false,
@@ -912,7 +912,7 @@
          }
       },
       "maxbps_lz4_10k_unbuffered_comp_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": null,
             "use_buffering": false,
@@ -949,7 +949,7 @@
          }
       },
       "maxbps_lz4_10k_buffered_comp_enc_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": "dictionary",
             "use_buffering": true,
@@ -989,7 +989,7 @@
          }
       },
       "maxbps_lz4_10k_buffered_comp_enc_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": "dictionary",
             "use_buffering": true,
@@ -1029,7 +1029,7 @@
          }
       },
       "maxbps_lz4_10k_buffered_comp_enc_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": "dictionary",
             "use_buffering": true,
@@ -1069,7 +1069,7 @@
          }
       },
       "maxbps_lz4_10k_buffered_comp_enc_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": "dictionary",
             "use_buffering": true,
@@ -1109,7 +1109,7 @@
          }
       },
       "maxbps_lz4_10k_unbuffered_comp_enc_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": "dictionary",
             "use_buffering": false,
@@ -1149,7 +1149,7 @@
          }
       },
       "maxbps_lz4_10k_unbuffered_comp_enc_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": "dictionary",
             "use_buffering": false,
@@ -1189,7 +1189,7 @@
          }
       },
       "maxbps_lz4_10k_unbuffered_comp_enc_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": "dictionary",
             "use_buffering": false,
@@ -1229,7 +1229,7 @@
          }
       },
       "maxbps_lz4_10k_unbuffered_comp_enc_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": "dictionary",
             "use_buffering": false,
@@ -1269,7 +1269,7 @@
          }
       },
       "maxbps_zstd_10k_buffered_comp_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": null,
             "use_buffering": true,
@@ -1306,7 +1306,7 @@
          }
       },
       "maxbps_zstd_10k_buffered_comp_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": null,
             "use_buffering": true,
@@ -1343,7 +1343,7 @@
          }
       },
       "maxbps_zstd_10k_buffered_comp_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": null,
             "use_buffering": true,
@@ -1380,7 +1380,7 @@
          }
       },
       "maxbps_zstd_10k_buffered_comp_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": null,
             "use_buffering": true,
@@ -1417,7 +1417,7 @@
          }
       },
       "maxbps_zstd_10k_unbuffered_comp_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": null,
             "use_buffering": false,
@@ -1454,7 +1454,7 @@
          }
       },
       "maxbps_zstd_10k_unbuffered_comp_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": null,
             "use_buffering": false,
@@ -1491,7 +1491,7 @@
          }
       },
       "maxbps_zstd_10k_unbuffered_comp_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": null,
             "use_buffering": false,
@@ -1528,7 +1528,7 @@
          }
       },
       "maxbps_zstd_10k_unbuffered_comp_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": null,
             "use_buffering": false,
@@ -1565,7 +1565,7 @@
          }
       },
       "maxbps_zstd_10k_buffered_comp_enc_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": "dictionary",
             "use_buffering": true,
@@ -1605,7 +1605,7 @@
          }
       },
       "maxbps_zstd_10k_buffered_comp_enc_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": "dictionary",
             "use_buffering": true,
@@ -1645,7 +1645,7 @@
          }
       },
       "maxbps_zstd_10k_buffered_comp_enc_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": "dictionary",
             "use_buffering": true,
@@ -1685,7 +1685,7 @@
          }
       },
       "maxbps_zstd_10k_buffered_comp_enc_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": "dictionary",
             "use_buffering": true,
@@ -1725,7 +1725,7 @@
          }
       },
       "maxbps_zstd_10k_unbuffered_comp_enc_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": "dictionary",
             "use_buffering": false,
@@ -1765,7 +1765,7 @@
          }
       },
       "maxbps_zstd_10k_unbuffered_comp_enc_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": "dictionary",
             "use_buffering": false,
@@ -1805,7 +1805,7 @@
          }
       },
       "maxbps_zstd_10k_unbuffered_comp_enc_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": "dictionary",
             "use_buffering": false,
@@ -1845,7 +1845,7 @@
          }
       },
       "maxbps_zstd_10k_unbuffered_comp_enc_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": "dictionary",
             "use_buffering": false,
@@ -1885,7 +1885,7 @@
          }
       },
       "maxbps_raw_25k_buffered_none_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": null,
             "use_buffering": true,
@@ -1922,7 +1922,7 @@
          }
       },
       "maxbps_raw_25k_buffered_none_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": null,
             "use_buffering": true,
@@ -1959,7 +1959,7 @@
          }
       },
       "maxbps_raw_25k_buffered_none_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": null,
             "use_buffering": true,
@@ -1996,7 +1996,7 @@
          }
       },
       "maxbps_raw_25k_buffered_none_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": null,
             "use_buffering": true,
@@ -2033,7 +2033,7 @@
          }
       },
       "maxbps_raw_25k_unbuffered_none_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": null,
             "use_buffering": false,
@@ -2070,7 +2070,7 @@
          }
       },
       "maxbps_raw_25k_unbuffered_none_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": null,
             "use_buffering": false,
@@ -2107,7 +2107,7 @@
          }
       },
       "maxbps_raw_25k_unbuffered_none_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": null,
             "use_buffering": false,
@@ -2144,7 +2144,7 @@
          }
       },
       "maxbps_raw_25k_unbuffered_none_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": null,
             "use_buffering": false,
@@ -2181,7 +2181,7 @@
          }
       },
       "maxbps_raw_25k_buffered_enc_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": "dictionary",
             "use_buffering": true,
@@ -2221,7 +2221,7 @@
          }
       },
       "maxbps_raw_25k_buffered_enc_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": "dictionary",
             "use_buffering": true,
@@ -2261,7 +2261,7 @@
          }
       },
       "maxbps_raw_25k_buffered_enc_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": "dictionary",
             "use_buffering": true,
@@ -2301,7 +2301,7 @@
          }
       },
       "maxbps_raw_25k_buffered_enc_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": "dictionary",
             "use_buffering": true,
@@ -2341,7 +2341,7 @@
          }
       },
       "maxbps_raw_25k_unbuffered_enc_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": "dictionary",
             "use_buffering": false,
@@ -2381,7 +2381,7 @@
          }
       },
       "maxbps_raw_25k_unbuffered_enc_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": "dictionary",
             "use_buffering": false,
@@ -2421,7 +2421,7 @@
          }
       },
       "maxbps_raw_25k_unbuffered_enc_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": "dictionary",
             "use_buffering": false,
@@ -2461,7 +2461,7 @@
          }
       },
       "maxbps_raw_25k_unbuffered_enc_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": "dictionary",
             "use_buffering": false,
@@ -2501,7 +2501,7 @@
          }
       },
       "maxbps_lz4_25k_buffered_comp_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": null,
             "use_buffering": true,
@@ -2538,7 +2538,7 @@
          }
       },
       "maxbps_lz4_25k_buffered_comp_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": null,
             "use_buffering": true,
@@ -2575,7 +2575,7 @@
          }
       },
       "maxbps_lz4_25k_buffered_comp_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": null,
             "use_buffering": true,
@@ -2612,7 +2612,7 @@
          }
       },
       "maxbps_lz4_25k_buffered_comp_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": null,
             "use_buffering": true,
@@ -2649,7 +2649,7 @@
          }
       },
       "maxbps_lz4_25k_unbuffered_comp_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": null,
             "use_buffering": false,
@@ -2686,7 +2686,7 @@
          }
       },
       "maxbps_lz4_25k_unbuffered_comp_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": null,
             "use_buffering": false,
@@ -2723,7 +2723,7 @@
          }
       },
       "maxbps_lz4_25k_unbuffered_comp_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": null,
             "use_buffering": false,
@@ -2760,7 +2760,7 @@
          }
       },
       "maxbps_lz4_25k_unbuffered_comp_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": null,
             "use_buffering": false,
@@ -2797,7 +2797,7 @@
          }
       },
       "maxbps_lz4_25k_buffered_comp_enc_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": "dictionary",
             "use_buffering": true,
@@ -2837,7 +2837,7 @@
          }
       },
       "maxbps_lz4_25k_buffered_comp_enc_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": "dictionary",
             "use_buffering": true,
@@ -2877,7 +2877,7 @@
          }
       },
       "maxbps_lz4_25k_buffered_comp_enc_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": "dictionary",
             "use_buffering": true,
@@ -2917,7 +2917,7 @@
          }
       },
       "maxbps_lz4_25k_buffered_comp_enc_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": "dictionary",
             "use_buffering": true,
@@ -2957,7 +2957,7 @@
          }
       },
       "maxbps_lz4_25k_unbuffered_comp_enc_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": "dictionary",
             "use_buffering": false,
@@ -2997,7 +2997,7 @@
          }
       },
       "maxbps_lz4_25k_unbuffered_comp_enc_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": "dictionary",
             "use_buffering": false,
@@ -3037,7 +3037,7 @@
          }
       },
       "maxbps_lz4_25k_unbuffered_comp_enc_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": "dictionary",
             "use_buffering": false,
@@ -3077,7 +3077,7 @@
          }
       },
       "maxbps_lz4_25k_unbuffered_comp_enc_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": "dictionary",
             "use_buffering": false,
@@ -3117,7 +3117,7 @@
          }
       },
       "maxbps_zstd_25k_buffered_comp_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": null,
             "use_buffering": true,
@@ -3154,7 +3154,7 @@
          }
       },
       "maxbps_zstd_25k_buffered_comp_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": null,
             "use_buffering": true,
@@ -3191,7 +3191,7 @@
          }
       },
       "maxbps_zstd_25k_buffered_comp_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": null,
             "use_buffering": true,
@@ -3228,7 +3228,7 @@
          }
       },
       "maxbps_zstd_25k_buffered_comp_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": null,
             "use_buffering": true,
@@ -3265,7 +3265,7 @@
          }
       },
       "maxbps_zstd_25k_unbuffered_comp_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": null,
             "use_buffering": false,
@@ -3302,7 +3302,7 @@
          }
       },
       "maxbps_zstd_25k_unbuffered_comp_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": null,
             "use_buffering": false,
@@ -3339,7 +3339,7 @@
          }
       },
       "maxbps_zstd_25k_unbuffered_comp_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": null,
             "use_buffering": false,
@@ -3376,7 +3376,7 @@
          }
       },
       "maxbps_zstd_25k_unbuffered_comp_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": null,
             "use_buffering": false,
@@ -3413,7 +3413,7 @@
          }
       },
       "maxbps_zstd_25k_buffered_comp_enc_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": "dictionary",
             "use_buffering": true,
@@ -3453,7 +3453,7 @@
          }
       },
       "maxbps_zstd_25k_buffered_comp_enc_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": "dictionary",
             "use_buffering": true,
@@ -3493,7 +3493,7 @@
          }
       },
       "maxbps_zstd_25k_buffered_comp_enc_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": "dictionary",
             "use_buffering": true,
@@ -3533,7 +3533,7 @@
          }
       },
       "maxbps_zstd_25k_buffered_comp_enc_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": "dictionary",
             "use_buffering": true,
@@ -3573,7 +3573,7 @@
          }
       },
       "maxbps_zstd_25k_unbuffered_comp_enc_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": "dictionary",
             "use_buffering": false,
@@ -3613,7 +3613,7 @@
          }
       },
       "maxbps_zstd_25k_unbuffered_comp_enc_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": "dictionary",
             "use_buffering": false,
@@ -3653,7 +3653,7 @@
          }
       },
       "maxbps_zstd_25k_unbuffered_comp_enc_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": "dictionary",
             "use_buffering": false,
@@ -3693,7 +3693,7 @@
          }
       },
       "maxbps_zstd_25k_unbuffered_comp_enc_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": "dictionary",
             "use_buffering": false,
@@ -3733,7 +3733,7 @@
          }
       },
       "maxbps_raw_50k_buffered_none_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": null,
             "use_buffering": true,
@@ -3770,7 +3770,7 @@
          }
       },
       "maxbps_raw_50k_buffered_none_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": null,
             "use_buffering": true,
@@ -3807,7 +3807,7 @@
          }
       },
       "maxbps_raw_50k_buffered_none_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": null,
             "use_buffering": true,
@@ -3844,7 +3844,7 @@
          }
       },
       "maxbps_raw_50k_buffered_none_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": null,
             "use_buffering": true,
@@ -3881,7 +3881,7 @@
          }
       },
       "maxbps_raw_50k_unbuffered_none_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": null,
             "use_buffering": false,
@@ -3918,7 +3918,7 @@
          }
       },
       "maxbps_raw_50k_unbuffered_none_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": null,
             "use_buffering": false,
@@ -3955,7 +3955,7 @@
          }
       },
       "maxbps_raw_50k_unbuffered_none_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": null,
             "use_buffering": false,
@@ -3992,7 +3992,7 @@
          }
       },
       "maxbps_raw_50k_unbuffered_none_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": null,
             "use_buffering": false,
@@ -4029,7 +4029,7 @@
          }
       },
       "maxbps_raw_50k_buffered_enc_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": "dictionary",
             "use_buffering": true,
@@ -4069,7 +4069,7 @@
          }
       },
       "maxbps_raw_50k_buffered_enc_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": "dictionary",
             "use_buffering": true,
@@ -4109,7 +4109,7 @@
          }
       },
       "maxbps_raw_50k_buffered_enc_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": "dictionary",
             "use_buffering": true,
@@ -4149,7 +4149,7 @@
          }
       },
       "maxbps_raw_50k_buffered_enc_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": "dictionary",
             "use_buffering": true,
@@ -4189,7 +4189,7 @@
          }
       },
       "maxbps_raw_50k_unbuffered_enc_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": "dictionary",
             "use_buffering": false,
@@ -4229,7 +4229,7 @@
          }
       },
       "maxbps_raw_50k_unbuffered_enc_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": "dictionary",
             "use_buffering": false,
@@ -4269,7 +4269,7 @@
          }
       },
       "maxbps_raw_50k_unbuffered_enc_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": "dictionary",
             "use_buffering": false,
@@ -4309,7 +4309,7 @@
          }
       },
       "maxbps_raw_50k_unbuffered_enc_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": null,
             "encoding": "dictionary",
             "use_buffering": false,
@@ -4349,7 +4349,7 @@
          }
       },
       "maxbps_lz4_50k_buffered_comp_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": null,
             "use_buffering": true,
@@ -4386,7 +4386,7 @@
          }
       },
       "maxbps_lz4_50k_buffered_comp_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": null,
             "use_buffering": true,
@@ -4423,7 +4423,7 @@
          }
       },
       "maxbps_lz4_50k_buffered_comp_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": null,
             "use_buffering": true,
@@ -4460,7 +4460,7 @@
          }
       },
       "maxbps_lz4_50k_buffered_comp_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": null,
             "use_buffering": true,
@@ -4497,7 +4497,7 @@
          }
       },
       "maxbps_lz4_50k_unbuffered_comp_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": null,
             "use_buffering": false,
@@ -4534,7 +4534,7 @@
          }
       },
       "maxbps_lz4_50k_unbuffered_comp_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": null,
             "use_buffering": false,
@@ -4571,7 +4571,7 @@
          }
       },
       "maxbps_lz4_50k_unbuffered_comp_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": null,
             "use_buffering": false,
@@ -4608,7 +4608,7 @@
          }
       },
       "maxbps_lz4_50k_unbuffered_comp_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": null,
             "use_buffering": false,
@@ -4645,7 +4645,7 @@
          }
       },
       "maxbps_lz4_50k_buffered_comp_enc_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": "dictionary",
             "use_buffering": true,
@@ -4685,7 +4685,7 @@
          }
       },
       "maxbps_lz4_50k_buffered_comp_enc_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": "dictionary",
             "use_buffering": true,
@@ -4725,7 +4725,7 @@
          }
       },
       "maxbps_lz4_50k_buffered_comp_enc_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": "dictionary",
             "use_buffering": true,
@@ -4765,7 +4765,7 @@
          }
       },
       "maxbps_lz4_50k_buffered_comp_enc_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": "dictionary",
             "use_buffering": true,
@@ -4805,7 +4805,7 @@
          }
       },
       "maxbps_lz4_50k_unbuffered_comp_enc_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": "dictionary",
             "use_buffering": false,
@@ -4845,7 +4845,7 @@
          }
       },
       "maxbps_lz4_50k_unbuffered_comp_enc_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": "dictionary",
             "use_buffering": false,
@@ -4885,7 +4885,7 @@
          }
       },
       "maxbps_lz4_50k_unbuffered_comp_enc_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": "dictionary",
             "use_buffering": false,
@@ -4925,7 +4925,7 @@
          }
       },
       "maxbps_lz4_50k_unbuffered_comp_enc_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": "dictionary",
             "use_buffering": false,
@@ -4965,7 +4965,7 @@
          }
       },
       "maxbps_zstd_50k_buffered_comp_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": null,
             "use_buffering": true,
@@ -5002,7 +5002,7 @@
          }
       },
       "maxbps_zstd_50k_buffered_comp_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": null,
             "use_buffering": true,
@@ -5039,7 +5039,7 @@
          }
       },
       "maxbps_zstd_50k_buffered_comp_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": null,
             "use_buffering": true,
@@ -5076,7 +5076,7 @@
          }
       },
       "maxbps_zstd_50k_buffered_comp_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": null,
             "use_buffering": true,
@@ -5113,7 +5113,7 @@
          }
       },
       "maxbps_zstd_50k_unbuffered_comp_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": null,
             "use_buffering": false,
@@ -5150,7 +5150,7 @@
          }
       },
       "maxbps_zstd_50k_unbuffered_comp_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": null,
             "use_buffering": false,
@@ -5187,7 +5187,7 @@
          }
       },
       "maxbps_zstd_50k_unbuffered_comp_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": null,
             "use_buffering": false,
@@ -5224,7 +5224,7 @@
          }
       },
       "maxbps_zstd_50k_unbuffered_comp_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": null,
             "use_buffering": false,
@@ -5261,7 +5261,7 @@
          }
       },
       "maxbps_zstd_50k_buffered_comp_enc_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": "dictionary",
             "use_buffering": true,
@@ -5301,7 +5301,7 @@
          }
       },
       "maxbps_zstd_50k_buffered_comp_enc_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": "dictionary",
             "use_buffering": true,
@@ -5341,7 +5341,7 @@
          }
       },
       "maxbps_zstd_50k_buffered_comp_enc_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": "dictionary",
             "use_buffering": true,
@@ -5381,7 +5381,7 @@
          }
       },
       "maxbps_zstd_50k_buffered_comp_enc_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": "dictionary",
             "use_buffering": true,
@@ -5421,7 +5421,7 @@
          }
       },
       "maxbps_zstd_50k_unbuffered_comp_enc_all": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": "dictionary",
             "use_buffering": false,
@@ -5461,7 +5461,7 @@
          }
       },
       "maxbps_zstd_50k_unbuffered_comp_enc_gtH": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": "dictionary",
             "use_buffering": false,
@@ -5501,7 +5501,7 @@
          }
       },
       "maxbps_zstd_50k_unbuffered_comp_enc_ltB": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": "dictionary",
             "use_buffering": false,
@@ -5541,7 +5541,7 @@
          }
       },
       "maxbps_zstd_50k_unbuffered_comp_enc_gtz": {
-         "192.168.2.66:8017": {
+         "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": "dictionary",
             "use_buffering": false,
@@ -8106,11 +8106,11 @@
    "cluster_nodes": [
       {
          "node_type": "processing",
-         "server_address": "192.168.2.66:8017"
+         "server_address": "192.168.2.61:8017"
       },
       {
          "node_type": "sink",
-         "server_address": "192.168.2.68:8027"
+         "server_address": "192.168.2.62:8027"
       }
    ]
 }

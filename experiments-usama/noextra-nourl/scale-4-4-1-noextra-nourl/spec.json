@@ -2,39 +2,39 @@
    "nodes": {
       "s1": {
          "type": "source",
-         "addr": "192.168.2.90:8007"
+         "addr": "192.168.2.80:8007"
       },
       "s2": {
          "type": "source",
-         "addr": "192.168.2.92:8007"
+         "addr": "192.168.2.82:8007"
       },
       "s3": {
          "type": "source",
-         "addr": "192.168.2.95:8007"
+         "addr": "192.168.2.85:8007"
       },
       "s4": {
          "type": "source",
-         "addr": "192.168.2.97:8007"
+         "addr": "192.168.2.87:8007"
       },
       "p1": {
          "type": "processing",
-         "addr": "192.168.2.91:8017"
+         "addr": "192.168.2.81:8017"
       },
       "p2": {
          "type": "processing",
-         "addr": "192.168.2.93:8017"
+         "addr": "192.168.2.83:8017"
       },
       "p3": {
          "type": "processing",
-         "addr": "192.168.2.96:8017"
+         "addr": "192.168.2.86:8017"
       },
       "p4": {
          "type": "processing",
-         "addr": "192.168.2.98:8017"
+         "addr": "192.168.2.88:8017"
       },
       "sn1": {
          "type": "sink",
-         "addr": "192.168.2.94:8027"
+         "addr": "192.168.2.84:8027"
       }
    },
    "topology": [
@@ -50,15 +50,15 @@
    "settings": {
       "stream": "nexmark_bid",
       "overall_tuples": 20000000,
-      "tuples_per_batch": 25000,
+      "tuples_per_batch": 10000,
       "batches_per_second": null,
       "columns_to_encode": [
          "channel"
       ],
       "result_folder": null,
-      "input_folder": "input_data_v2_nourl",
+      "input_folder": "input_data_v3_nourl",
       "store_input": false,
-      "offset_step": 20000000,
+      "offset_step": 0,
       "generator_executable": "nexmark",
       "iterations": 3
    },
@@ -87,47 +87,47 @@
       ]
    },
    "remote_servers": {
-      "192.168.2.90": {
+      "192.168.2.80": {
          "username": "picocluster",
          "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
          "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
       },
-      "192.168.2.91": {
+      "192.168.2.82": {
          "username": "picocluster",
          "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
          "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
       },
-      "192.168.2.92": {
+      "192.168.2.85": {
          "username": "picocluster",
          "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
          "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
       },
-      "192.168.2.93": {
+      "192.168.2.87": {
          "username": "picocluster",
          "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
          "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
       },
-      "192.168.2.94": {
+      "192.168.2.81": {
          "username": "picocluster",
          "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
          "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
       },
-      "192.168.2.95": {
+      "192.168.2.83": {
          "username": "picocluster",
          "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
          "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
       },
-      "192.168.2.96": {
+      "192.168.2.86": {
          "username": "picocluster",
          "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
          "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
       },
-      "192.168.2.97": {
+      "192.168.2.88": {
          "username": "picocluster",
          "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
          "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
       },
-      "192.168.2.98": {
+      "192.168.2.84": {
          "username": "picocluster",
          "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
          "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
@@ -135,11 +135,15 @@
    },
    "batch_bps_matrix": [
       [
+         10000,
+         null
+      ],
+      [
          25000,
          null
       ],
       [
-         62500,
+         50000,
          null
       ],
       [
@@ -211,6 +215,14 @@
    ],
    "queries": [
       [
+         "all",
+         "SELECT auction, bidder, price, channel, date_time FROM nexmark_data"
+      ],
+      [
+         "gtH",
+         "SELECT auction, bidder, price, channel, date_time FROM nexmark_data WHERE channel > 'H'"
+      ],
+      [
          "ltC",
          "SELECT auction, bidder, price, channel, date_time FROM nexmark_data WHERE channel < 'C'"
       ],
@@ -221,10 +233,6 @@
       [
          "gtz",
          "SELECT auction, bidder, price, channel, date_time FROM nexmark_data WHERE channel > 'z'"
-      ],
-      [
-         "all",
-         "SELECT auction, bidder, price, channel, date_time FROM nexmark_data"
       ]
    ]
 }

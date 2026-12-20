@@ -1,32 +1,32 @@
 {
    "config": {
       "remote_servers": {
-         "192.168.2.100": {
+         "192.168.2.80": {
             "username": "picocluster",
             "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
             "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
          },
-         "192.168.2.101": {
+         "192.168.2.81": {
             "username": "picocluster",
             "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
             "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
          },
-         "192.168.2.103": {
+         "192.168.2.83": {
             "username": "picocluster",
             "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
             "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
          },
-         "192.168.2.105": {
+         "192.168.2.85": {
             "username": "picocluster",
             "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
             "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
          },
-         "192.168.2.106": {
+         "192.168.2.86": {
             "username": "picocluster",
             "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
             "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
          },
-         "192.168.2.108": {
+         "192.168.2.88": {
             "username": "picocluster",
             "base_dir": "/home/picocluster/usama/woolmilk_streaming/woolmilk",
             "python_env": "/home/picocluster/usama/woolmilk_streaming/venv"
@@ -35,22 +35,22 @@
    },
    "sink_nodes": [
       {
-         "server_address": "192.168.2.103:8027",
+         "server_address": "192.168.2.83:8027",
          "result_folder": null
       },
       {
-         "server_address": "192.168.2.108:8027",
+         "server_address": "192.168.2.88:8027",
          "result_folder": null
       }
    ],
    "processing_nodes": [
       {
-         "server_address": "192.168.2.101:8017",
-         "forward_node": "192.168.2.103:8027"
+         "server_address": "192.168.2.81:8017",
+         "forward_node": "192.168.2.83:8027"
       },
       {
-         "server_address": "192.168.2.106:8017",
-         "forward_node": "192.168.2.108:8027"
+         "server_address": "192.168.2.86:8017",
+         "forward_node": "192.168.2.88:8027"
       }
    ]
 }

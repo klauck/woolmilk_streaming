@@ -1,6 +1,6 @@
 {
    "experiment": "scale-2-2-2",
-   "created": "2026-12-03",
+   "created": "2026-12-13",
    "dataset": {
       "variant": "no_extra",
       "stream": "nexmark_bid",
@@ -14,44 +14,39 @@
       ],
       "bytes_per_tuple_uncompressed_ipc": 113,
       "tuples_per_source": 10000000,
-      "node_folder": "woolmilk/input_data_v2/",
-      "generator": "local-scripts/generate_v2_chunks.py: one continuous nexmark stream split into 10M chunks, date_time continuous from 1785180000000 (+1 per row)",
+      "node_folder": "woolmilk/input_data_v3/",
+      "generator": "playground/generate_bids.py: one file per dataset, every source reads the same file (offset 0, step 1), date_time from 1785180000000 (+1 per row)",
       "files": {
          "nexmark_bid_10000000_0_1.parquet": {
             "rows": "0 - 10,000,000",
             "sha256": "648ee364e5a0b3195ff297d53faabb9b21c2ebdfcb35937cc2260db289b09739",
             "bytes": 300691404
-         },
-         "nexmark_bid_10000000_10000000_1.parquet": {
-            "rows": "10,000,000 - 20,000,000",
-            "sha256": "cbeba7823db6c8167ea18a09db1b811816b3a20891efbf0b66af1f430e1f3f1a",
-            "bytes": 300703938
          }
       }
    },
    "placement": {
       "cubes": [
-         "PICO3-A (.100-.104)",
-         "PICO3-B (.105-.109)"
+         "PICO1-A (.60-.64)",
+         "PICO1-B (.65-.69)"
       ],
       "rule": "experiment owns these cubes exclusively; no other experiment runs in them",
       "nodes": [
          {
-            "source": "192.168.2.100:8007",
+            "source": "192.168.2.60:8007",
             "offset": 0,
-            "processing": "192.168.2.101:8017",
-            "sink": "192.168.2.103:8027"
+            "processing": "192.168.2.61:8017",
+            "sink": "192.168.2.63:8027"
          },
          {
-            "source": "192.168.2.105:8007",
-            "offset": 10000000,
-            "processing": "192.168.2.106:8017",
-            "sink": "192.168.2.108:8027"
+            "source": "192.168.2.65:8007",
+            "offset": 0,
+            "processing": "192.168.2.66:8017",
+            "sink": "192.168.2.68:8027"
          }
       ],
       "senders_per_sink": {
-         "192.168.2.103:8027": 1,
-         "192.168.2.108:8027": 1
+         "192.168.2.63:8027": 1,
+         "192.168.2.68:8027": 1
       }
    },
    "sweep": {

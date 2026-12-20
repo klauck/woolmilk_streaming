@@ -39,7 +39,7 @@
          "server_address": "192.168.2.60:8007",
          "deployment_server": "192.168.2.60",
          "generator_executable": "nexmark",
-         "input_folder": "input_data_v2",
+         "input_folder": "input_data_v3",
          "store_input": false,
          "step": 1,
          "offset": 0
@@ -54,13 +54,85 @@
          "server_address": "192.168.2.62:8007",
          "deployment_server": "192.168.2.62",
          "generator_executable": "nexmark",
-         "input_folder": "input_data_v2",
+         "input_folder": "input_data_v3",
          "store_input": false,
          "step": 1,
-         "offset": 10000000
+         "offset": 0
       }
    ],
    "node_configs": {
+      "maxbps_raw_10k_buffered_none_all": {
+         "192.168.2.61:8017": {
+            "compression": null,
+            "encoding": null,
+            "use_buffering": true,
+            "tuples_per_batch": 10000,
+            "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
+            "query_result_schema": {
+               "fields": [
+                  {
+                     "name": "auction",
+                     "type": "int64"
+                  },
+                  {
+                     "name": "bidder",
+                     "type": "int64"
+                  },
+                  {
+                     "name": "price",
+                     "type": "int64"
+                  },
+                  {
+                     "name": "channel",
+                     "type": "string"
+                  },
+                  {
+                     "name": "url",
+                     "type": "string"
+                  },
+                  {
+                     "name": "date_time",
+                     "type": "int64"
+                  }
+               ]
+            }
+         },
+         "192.168.2.63:8017": {
+            "compression": null,
+            "encoding": null,
+            "use_buffering": true,
+            "tuples_per_batch": 10000,
+            "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
+            "query_result_schema": {
+               "fields": [
+                  {
+                     "name": "auction",
+                     "type": "int64"
+                  },
+                  {
+                     "name": "bidder",
+                     "type": "int64"
+                  },
+                  {
+                     "name": "price",
+                     "type": "int64"
+                  },
+                  {
+                     "name": "channel",
+                     "type": "string"
+                  },
+                  {
+                     "name": "url",
+                     "type": "string"
+                  },
+                  {
+                     "name": "date_time",
+                     "type": "int64"
+                  }
+               ]
+            }
+         }
+      },
       "maxbps_raw_10k_buffered_none_gtH": {
          "192.168.2.61:8017": {
             "compression": null,
@@ -277,11 +349,11 @@
             }
          }
       },
-      "maxbps_raw_10k_buffered_none_all": {
+      "maxbps_raw_10k_unbuffered_none_all": {
          "192.168.2.61:8017": {
             "compression": null,
             "encoding": null,
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 10000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -316,7 +388,7 @@
          "192.168.2.63:8017": {
             "compression": null,
             "encoding": null,
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 10000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -565,11 +637,11 @@
             }
          }
       },
-      "maxbps_raw_10k_unbuffered_none_all": {
+      "maxbps_raw_10k_buffered_enc_all": {
          "192.168.2.61:8017": {
             "compression": null,
-            "encoding": null,
-            "use_buffering": false,
+            "encoding": "dictionary",
+            "use_buffering": true,
             "tuples_per_batch": 10000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -599,12 +671,15 @@
                      "type": "int64"
                   }
                ]
-            }
+            },
+            "columns_to_encode": [
+               "url"
+            ]
          },
          "192.168.2.63:8017": {
             "compression": null,
-            "encoding": null,
-            "use_buffering": false,
+            "encoding": "dictionary",
+            "use_buffering": true,
             "tuples_per_batch": 10000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -634,7 +709,10 @@
                      "type": "int64"
                   }
                ]
-            }
+            },
+            "columns_to_encode": [
+               "url"
+            ]
          }
       },
       "maxbps_raw_10k_buffered_enc_gtH": {
@@ -871,11 +949,11 @@
             ]
          }
       },
-      "maxbps_raw_10k_buffered_enc_all": {
+      "maxbps_raw_10k_unbuffered_enc_all": {
          "192.168.2.61:8017": {
             "compression": null,
             "encoding": "dictionary",
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 10000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -913,7 +991,7 @@
          "192.168.2.63:8017": {
             "compression": null,
             "encoding": "dictionary",
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 10000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -1183,11 +1261,11 @@
             ]
          }
       },
-      "maxbps_raw_10k_unbuffered_enc_all": {
+      "maxbps_lz4_10k_buffered_comp_all": {
          "192.168.2.61:8017": {
-            "compression": null,
-            "encoding": "dictionary",
-            "use_buffering": false,
+            "compression": "lz4",
+            "encoding": null,
+            "use_buffering": true,
             "tuples_per_batch": 10000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -1217,15 +1295,12 @@
                      "type": "int64"
                   }
                ]
-            },
-            "columns_to_encode": [
-               "url"
-            ]
+            }
          },
          "192.168.2.63:8017": {
-            "compression": null,
-            "encoding": "dictionary",
-            "use_buffering": false,
+            "compression": "lz4",
+            "encoding": null,
+            "use_buffering": true,
             "tuples_per_batch": 10000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -1255,10 +1330,7 @@
                      "type": "int64"
                   }
                ]
-            },
-            "columns_to_encode": [
-               "url"
-            ]
+            }
          }
       },
       "maxbps_lz4_10k_buffered_comp_gtH": {
@@ -1477,11 +1549,11 @@
             }
          }
       },
-      "maxbps_lz4_10k_buffered_comp_all": {
+      "maxbps_lz4_10k_unbuffered_comp_all": {
          "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": null,
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 10000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -1516,7 +1588,7 @@
          "192.168.2.63:8017": {
             "compression": "lz4",
             "encoding": null,
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 10000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -1765,11 +1837,11 @@
             }
          }
       },
-      "maxbps_lz4_10k_unbuffered_comp_all": {
+      "maxbps_lz4_10k_buffered_comp_enc_all": {
          "192.168.2.61:8017": {
             "compression": "lz4",
-            "encoding": null,
-            "use_buffering": false,
+            "encoding": "dictionary",
+            "use_buffering": true,
             "tuples_per_batch": 10000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -1799,12 +1871,15 @@
                      "type": "int64"
                   }
                ]
-            }
+            },
+            "columns_to_encode": [
+               "url"
+            ]
          },
          "192.168.2.63:8017": {
             "compression": "lz4",
-            "encoding": null,
-            "use_buffering": false,
+            "encoding": "dictionary",
+            "use_buffering": true,
             "tuples_per_batch": 10000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -1834,7 +1909,10 @@
                      "type": "int64"
                   }
                ]
-            }
+            },
+            "columns_to_encode": [
+               "url"
+            ]
          }
       },
       "maxbps_lz4_10k_buffered_comp_enc_gtH": {
@@ -2071,11 +2149,11 @@
             ]
          }
       },
-      "maxbps_lz4_10k_buffered_comp_enc_all": {
+      "maxbps_lz4_10k_unbuffered_comp_enc_all": {
          "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": "dictionary",
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 10000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -2113,7 +2191,7 @@
          "192.168.2.63:8017": {
             "compression": "lz4",
             "encoding": "dictionary",
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 10000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -2383,11 +2461,11 @@
             ]
          }
       },
-      "maxbps_lz4_10k_unbuffered_comp_enc_all": {
+      "maxbps_zstd_10k_buffered_comp_all": {
          "192.168.2.61:8017": {
-            "compression": "lz4",
-            "encoding": "dictionary",
-            "use_buffering": false,
+            "compression": "zstd",
+            "encoding": null,
+            "use_buffering": true,
             "tuples_per_batch": 10000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -2417,15 +2495,12 @@
                      "type": "int64"
                   }
                ]
-            },
-            "columns_to_encode": [
-               "url"
-            ]
+            }
          },
          "192.168.2.63:8017": {
-            "compression": "lz4",
-            "encoding": "dictionary",
-            "use_buffering": false,
+            "compression": "zstd",
+            "encoding": null,
+            "use_buffering": true,
             "tuples_per_batch": 10000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -2455,10 +2530,7 @@
                      "type": "int64"
                   }
                ]
-            },
-            "columns_to_encode": [
-               "url"
-            ]
+            }
          }
       },
       "maxbps_zstd_10k_buffered_comp_gtH": {
@@ -2677,11 +2749,11 @@
             }
          }
       },
-      "maxbps_zstd_10k_buffered_comp_all": {
+      "maxbps_zstd_10k_unbuffered_comp_all": {
          "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": null,
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 10000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -2716,7 +2788,7 @@
          "192.168.2.63:8017": {
             "compression": "zstd",
             "encoding": null,
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 10000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -2965,11 +3037,11 @@
             }
          }
       },
-      "maxbps_zstd_10k_unbuffered_comp_all": {
+      "maxbps_zstd_10k_buffered_comp_enc_all": {
          "192.168.2.61:8017": {
             "compression": "zstd",
-            "encoding": null,
-            "use_buffering": false,
+            "encoding": "dictionary",
+            "use_buffering": true,
             "tuples_per_batch": 10000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -2999,12 +3071,15 @@
                      "type": "int64"
                   }
                ]
-            }
+            },
+            "columns_to_encode": [
+               "url"
+            ]
          },
          "192.168.2.63:8017": {
             "compression": "zstd",
-            "encoding": null,
-            "use_buffering": false,
+            "encoding": "dictionary",
+            "use_buffering": true,
             "tuples_per_batch": 10000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -3034,7 +3109,10 @@
                      "type": "int64"
                   }
                ]
-            }
+            },
+            "columns_to_encode": [
+               "url"
+            ]
          }
       },
       "maxbps_zstd_10k_buffered_comp_enc_gtH": {
@@ -3271,11 +3349,11 @@
             ]
          }
       },
-      "maxbps_zstd_10k_buffered_comp_enc_all": {
+      "maxbps_zstd_10k_unbuffered_comp_enc_all": {
          "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": "dictionary",
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 10000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -3313,7 +3391,7 @@
          "192.168.2.63:8017": {
             "compression": "zstd",
             "encoding": "dictionary",
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 10000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -3583,12 +3661,12 @@
             ]
          }
       },
-      "maxbps_zstd_10k_unbuffered_comp_enc_all": {
+      "maxbps_raw_25k_buffered_none_all": {
          "192.168.2.61:8017": {
-            "compression": "zstd",
-            "encoding": "dictionary",
-            "use_buffering": false,
-            "tuples_per_batch": 10000,
+            "compression": null,
+            "encoding": null,
+            "use_buffering": true,
+            "tuples_per_batch": 25000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
                "fields": [
@@ -3617,16 +3695,13 @@
                      "type": "int64"
                   }
                ]
-            },
-            "columns_to_encode": [
-               "url"
-            ]
+            }
          },
          "192.168.2.63:8017": {
-            "compression": "zstd",
-            "encoding": "dictionary",
-            "use_buffering": false,
-            "tuples_per_batch": 10000,
+            "compression": null,
+            "encoding": null,
+            "use_buffering": true,
+            "tuples_per_batch": 25000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
                "fields": [
@@ -3655,10 +3730,7 @@
                      "type": "int64"
                   }
                ]
-            },
-            "columns_to_encode": [
-               "url"
-            ]
+            }
          }
       },
       "maxbps_raw_25k_buffered_none_gtH": {
@@ -3877,11 +3949,11 @@
             }
          }
       },
-      "maxbps_raw_25k_buffered_none_all": {
+      "maxbps_raw_25k_unbuffered_none_all": {
          "192.168.2.61:8017": {
             "compression": null,
             "encoding": null,
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 25000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -3916,7 +3988,7 @@
          "192.168.2.63:8017": {
             "compression": null,
             "encoding": null,
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 25000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -4165,11 +4237,11 @@
             }
          }
       },
-      "maxbps_raw_25k_unbuffered_none_all": {
+      "maxbps_raw_25k_buffered_enc_all": {
          "192.168.2.61:8017": {
             "compression": null,
-            "encoding": null,
-            "use_buffering": false,
+            "encoding": "dictionary",
+            "use_buffering": true,
             "tuples_per_batch": 25000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -4199,12 +4271,15 @@
                      "type": "int64"
                   }
                ]
-            }
+            },
+            "columns_to_encode": [
+               "url"
+            ]
          },
          "192.168.2.63:8017": {
             "compression": null,
-            "encoding": null,
-            "use_buffering": false,
+            "encoding": "dictionary",
+            "use_buffering": true,
             "tuples_per_batch": 25000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -4234,7 +4309,10 @@
                      "type": "int64"
                   }
                ]
-            }
+            },
+            "columns_to_encode": [
+               "url"
+            ]
          }
       },
       "maxbps_raw_25k_buffered_enc_gtH": {
@@ -4471,11 +4549,11 @@
             ]
          }
       },
-      "maxbps_raw_25k_buffered_enc_all": {
+      "maxbps_raw_25k_unbuffered_enc_all": {
          "192.168.2.61:8017": {
             "compression": null,
             "encoding": "dictionary",
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 25000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -4513,7 +4591,7 @@
          "192.168.2.63:8017": {
             "compression": null,
             "encoding": "dictionary",
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 25000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -4783,11 +4861,11 @@
             ]
          }
       },
-      "maxbps_raw_25k_unbuffered_enc_all": {
+      "maxbps_lz4_25k_buffered_comp_all": {
          "192.168.2.61:8017": {
-            "compression": null,
-            "encoding": "dictionary",
-            "use_buffering": false,
+            "compression": "lz4",
+            "encoding": null,
+            "use_buffering": true,
             "tuples_per_batch": 25000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -4817,15 +4895,12 @@
                      "type": "int64"
                   }
                ]
-            },
-            "columns_to_encode": [
-               "url"
-            ]
+            }
          },
          "192.168.2.63:8017": {
-            "compression": null,
-            "encoding": "dictionary",
-            "use_buffering": false,
+            "compression": "lz4",
+            "encoding": null,
+            "use_buffering": true,
             "tuples_per_batch": 25000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -4855,10 +4930,7 @@
                      "type": "int64"
                   }
                ]
-            },
-            "columns_to_encode": [
-               "url"
-            ]
+            }
          }
       },
       "maxbps_lz4_25k_buffered_comp_gtH": {
@@ -5077,11 +5149,11 @@
             }
          }
       },
-      "maxbps_lz4_25k_buffered_comp_all": {
+      "maxbps_lz4_25k_unbuffered_comp_all": {
          "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": null,
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 25000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -5116,7 +5188,7 @@
          "192.168.2.63:8017": {
             "compression": "lz4",
             "encoding": null,
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 25000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -5365,11 +5437,11 @@
             }
          }
       },
-      "maxbps_lz4_25k_unbuffered_comp_all": {
+      "maxbps_lz4_25k_buffered_comp_enc_all": {
          "192.168.2.61:8017": {
             "compression": "lz4",
-            "encoding": null,
-            "use_buffering": false,
+            "encoding": "dictionary",
+            "use_buffering": true,
             "tuples_per_batch": 25000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -5399,12 +5471,15 @@
                      "type": "int64"
                   }
                ]
-            }
+            },
+            "columns_to_encode": [
+               "url"
+            ]
          },
          "192.168.2.63:8017": {
             "compression": "lz4",
-            "encoding": null,
-            "use_buffering": false,
+            "encoding": "dictionary",
+            "use_buffering": true,
             "tuples_per_batch": 25000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -5434,7 +5509,10 @@
                      "type": "int64"
                   }
                ]
-            }
+            },
+            "columns_to_encode": [
+               "url"
+            ]
          }
       },
       "maxbps_lz4_25k_buffered_comp_enc_gtH": {
@@ -5671,11 +5749,11 @@
             ]
          }
       },
-      "maxbps_lz4_25k_buffered_comp_enc_all": {
+      "maxbps_lz4_25k_unbuffered_comp_enc_all": {
          "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": "dictionary",
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 25000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -5713,7 +5791,7 @@
          "192.168.2.63:8017": {
             "compression": "lz4",
             "encoding": "dictionary",
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 25000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -5983,11 +6061,11 @@
             ]
          }
       },
-      "maxbps_lz4_25k_unbuffered_comp_enc_all": {
+      "maxbps_zstd_25k_buffered_comp_all": {
          "192.168.2.61:8017": {
-            "compression": "lz4",
-            "encoding": "dictionary",
-            "use_buffering": false,
+            "compression": "zstd",
+            "encoding": null,
+            "use_buffering": true,
             "tuples_per_batch": 25000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -6017,15 +6095,12 @@
                      "type": "int64"
                   }
                ]
-            },
-            "columns_to_encode": [
-               "url"
-            ]
+            }
          },
          "192.168.2.63:8017": {
-            "compression": "lz4",
-            "encoding": "dictionary",
-            "use_buffering": false,
+            "compression": "zstd",
+            "encoding": null,
+            "use_buffering": true,
             "tuples_per_batch": 25000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -6055,10 +6130,7 @@
                      "type": "int64"
                   }
                ]
-            },
-            "columns_to_encode": [
-               "url"
-            ]
+            }
          }
       },
       "maxbps_zstd_25k_buffered_comp_gtH": {
@@ -6277,11 +6349,11 @@
             }
          }
       },
-      "maxbps_zstd_25k_buffered_comp_all": {
+      "maxbps_zstd_25k_unbuffered_comp_all": {
          "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": null,
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 25000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -6316,7 +6388,7 @@
          "192.168.2.63:8017": {
             "compression": "zstd",
             "encoding": null,
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 25000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -6565,11 +6637,11 @@
             }
          }
       },
-      "maxbps_zstd_25k_unbuffered_comp_all": {
+      "maxbps_zstd_25k_buffered_comp_enc_all": {
          "192.168.2.61:8017": {
             "compression": "zstd",
-            "encoding": null,
-            "use_buffering": false,
+            "encoding": "dictionary",
+            "use_buffering": true,
             "tuples_per_batch": 25000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -6599,12 +6671,15 @@
                      "type": "int64"
                   }
                ]
-            }
+            },
+            "columns_to_encode": [
+               "url"
+            ]
          },
          "192.168.2.63:8017": {
             "compression": "zstd",
-            "encoding": null,
-            "use_buffering": false,
+            "encoding": "dictionary",
+            "use_buffering": true,
             "tuples_per_batch": 25000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -6634,7 +6709,10 @@
                      "type": "int64"
                   }
                ]
-            }
+            },
+            "columns_to_encode": [
+               "url"
+            ]
          }
       },
       "maxbps_zstd_25k_buffered_comp_enc_gtH": {
@@ -6871,11 +6949,11 @@
             ]
          }
       },
-      "maxbps_zstd_25k_buffered_comp_enc_all": {
+      "maxbps_zstd_25k_unbuffered_comp_enc_all": {
          "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": "dictionary",
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 25000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -6913,7 +6991,7 @@
          "192.168.2.63:8017": {
             "compression": "zstd",
             "encoding": "dictionary",
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 25000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -7183,12 +7261,12 @@
             ]
          }
       },
-      "maxbps_zstd_25k_unbuffered_comp_enc_all": {
+      "maxbps_raw_50k_buffered_none_all": {
          "192.168.2.61:8017": {
-            "compression": "zstd",
-            "encoding": "dictionary",
-            "use_buffering": false,
-            "tuples_per_batch": 25000,
+            "compression": null,
+            "encoding": null,
+            "use_buffering": true,
+            "tuples_per_batch": 50000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
                "fields": [
@@ -7217,16 +7295,13 @@
                      "type": "int64"
                   }
                ]
-            },
-            "columns_to_encode": [
-               "url"
-            ]
+            }
          },
          "192.168.2.63:8017": {
-            "compression": "zstd",
-            "encoding": "dictionary",
-            "use_buffering": false,
-            "tuples_per_batch": 25000,
+            "compression": null,
+            "encoding": null,
+            "use_buffering": true,
+            "tuples_per_batch": 50000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
                "fields": [
@@ -7255,10 +7330,7 @@
                      "type": "int64"
                   }
                ]
-            },
-            "columns_to_encode": [
-               "url"
-            ]
+            }
          }
       },
       "maxbps_raw_50k_buffered_none_gtH": {
@@ -7477,11 +7549,11 @@
             }
          }
       },
-      "maxbps_raw_50k_buffered_none_all": {
+      "maxbps_raw_50k_unbuffered_none_all": {
          "192.168.2.61:8017": {
             "compression": null,
             "encoding": null,
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 50000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -7516,7 +7588,7 @@
          "192.168.2.63:8017": {
             "compression": null,
             "encoding": null,
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 50000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -7765,11 +7837,11 @@
             }
          }
       },
-      "maxbps_raw_50k_unbuffered_none_all": {
+      "maxbps_raw_50k_buffered_enc_all": {
          "192.168.2.61:8017": {
             "compression": null,
-            "encoding": null,
-            "use_buffering": false,
+            "encoding": "dictionary",
+            "use_buffering": true,
             "tuples_per_batch": 50000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -7799,12 +7871,15 @@
                      "type": "int64"
                   }
                ]
-            }
+            },
+            "columns_to_encode": [
+               "url"
+            ]
          },
          "192.168.2.63:8017": {
             "compression": null,
-            "encoding": null,
-            "use_buffering": false,
+            "encoding": "dictionary",
+            "use_buffering": true,
             "tuples_per_batch": 50000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -7834,7 +7909,10 @@
                      "type": "int64"
                   }
                ]
-            }
+            },
+            "columns_to_encode": [
+               "url"
+            ]
          }
       },
       "maxbps_raw_50k_buffered_enc_gtH": {
@@ -8071,11 +8149,11 @@
             ]
          }
       },
-      "maxbps_raw_50k_buffered_enc_all": {
+      "maxbps_raw_50k_unbuffered_enc_all": {
          "192.168.2.61:8017": {
             "compression": null,
             "encoding": "dictionary",
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 50000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -8113,7 +8191,7 @@
          "192.168.2.63:8017": {
             "compression": null,
             "encoding": "dictionary",
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 50000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -8383,11 +8461,11 @@
             ]
          }
       },
-      "maxbps_raw_50k_unbuffered_enc_all": {
+      "maxbps_lz4_50k_buffered_comp_all": {
          "192.168.2.61:8017": {
-            "compression": null,
-            "encoding": "dictionary",
-            "use_buffering": false,
+            "compression": "lz4",
+            "encoding": null,
+            "use_buffering": true,
             "tuples_per_batch": 50000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -8417,15 +8495,12 @@
                      "type": "int64"
                   }
                ]
-            },
-            "columns_to_encode": [
-               "url"
-            ]
+            }
          },
          "192.168.2.63:8017": {
-            "compression": null,
-            "encoding": "dictionary",
-            "use_buffering": false,
+            "compression": "lz4",
+            "encoding": null,
+            "use_buffering": true,
             "tuples_per_batch": 50000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -8455,10 +8530,7 @@
                      "type": "int64"
                   }
                ]
-            },
-            "columns_to_encode": [
-               "url"
-            ]
+            }
          }
       },
       "maxbps_lz4_50k_buffered_comp_gtH": {
@@ -8677,11 +8749,11 @@
             }
          }
       },
-      "maxbps_lz4_50k_buffered_comp_all": {
+      "maxbps_lz4_50k_unbuffered_comp_all": {
          "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": null,
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 50000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -8716,7 +8788,7 @@
          "192.168.2.63:8017": {
             "compression": "lz4",
             "encoding": null,
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 50000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -8965,11 +9037,11 @@
             }
          }
       },
-      "maxbps_lz4_50k_unbuffered_comp_all": {
+      "maxbps_lz4_50k_buffered_comp_enc_all": {
          "192.168.2.61:8017": {
             "compression": "lz4",
-            "encoding": null,
-            "use_buffering": false,
+            "encoding": "dictionary",
+            "use_buffering": true,
             "tuples_per_batch": 50000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -8999,12 +9071,15 @@
                      "type": "int64"
                   }
                ]
-            }
+            },
+            "columns_to_encode": [
+               "url"
+            ]
          },
          "192.168.2.63:8017": {
             "compression": "lz4",
-            "encoding": null,
-            "use_buffering": false,
+            "encoding": "dictionary",
+            "use_buffering": true,
             "tuples_per_batch": 50000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -9034,7 +9109,10 @@
                      "type": "int64"
                   }
                ]
-            }
+            },
+            "columns_to_encode": [
+               "url"
+            ]
          }
       },
       "maxbps_lz4_50k_buffered_comp_enc_gtH": {
@@ -9271,11 +9349,11 @@
             ]
          }
       },
-      "maxbps_lz4_50k_buffered_comp_enc_all": {
+      "maxbps_lz4_50k_unbuffered_comp_enc_all": {
          "192.168.2.61:8017": {
             "compression": "lz4",
             "encoding": "dictionary",
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 50000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -9313,7 +9391,7 @@
          "192.168.2.63:8017": {
             "compression": "lz4",
             "encoding": "dictionary",
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 50000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -9583,11 +9661,11 @@
             ]
          }
       },
-      "maxbps_lz4_50k_unbuffered_comp_enc_all": {
+      "maxbps_zstd_50k_buffered_comp_all": {
          "192.168.2.61:8017": {
-            "compression": "lz4",
-            "encoding": "dictionary",
-            "use_buffering": false,
+            "compression": "zstd",
+            "encoding": null,
+            "use_buffering": true,
             "tuples_per_batch": 50000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -9617,15 +9695,12 @@
                      "type": "int64"
                   }
                ]
-            },
-            "columns_to_encode": [
-               "url"
-            ]
+            }
          },
          "192.168.2.63:8017": {
-            "compression": "lz4",
-            "encoding": "dictionary",
-            "use_buffering": false,
+            "compression": "zstd",
+            "encoding": null,
+            "use_buffering": true,
             "tuples_per_batch": 50000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -9655,10 +9730,7 @@
                      "type": "int64"
                   }
                ]
-            },
-            "columns_to_encode": [
-               "url"
-            ]
+            }
          }
       },
       "maxbps_zstd_50k_buffered_comp_gtH": {
@@ -9877,11 +9949,11 @@
             }
          }
       },
-      "maxbps_zstd_50k_buffered_comp_all": {
+      "maxbps_zstd_50k_unbuffered_comp_all": {
          "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": null,
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 50000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -9916,7 +9988,7 @@
          "192.168.2.63:8017": {
             "compression": "zstd",
             "encoding": null,
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 50000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -10165,11 +10237,11 @@
             }
          }
       },
-      "maxbps_zstd_50k_unbuffered_comp_all": {
+      "maxbps_zstd_50k_buffered_comp_enc_all": {
          "192.168.2.61:8017": {
             "compression": "zstd",
-            "encoding": null,
-            "use_buffering": false,
+            "encoding": "dictionary",
+            "use_buffering": true,
             "tuples_per_batch": 50000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -10199,12 +10271,15 @@
                      "type": "int64"
                   }
                ]
-            }
+            },
+            "columns_to_encode": [
+               "url"
+            ]
          },
          "192.168.2.63:8017": {
             "compression": "zstd",
-            "encoding": null,
-            "use_buffering": false,
+            "encoding": "dictionary",
+            "use_buffering": true,
             "tuples_per_batch": 50000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -10234,7 +10309,10 @@
                      "type": "int64"
                   }
                ]
-            }
+            },
+            "columns_to_encode": [
+               "url"
+            ]
          }
       },
       "maxbps_zstd_50k_buffered_comp_enc_gtH": {
@@ -10471,11 +10549,11 @@
             ]
          }
       },
-      "maxbps_zstd_50k_buffered_comp_enc_all": {
+      "maxbps_zstd_50k_unbuffered_comp_enc_all": {
          "192.168.2.61:8017": {
             "compression": "zstd",
             "encoding": "dictionary",
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 50000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -10513,7 +10591,7 @@
          "192.168.2.63:8017": {
             "compression": "zstd",
             "encoding": "dictionary",
-            "use_buffering": true,
+            "use_buffering": false,
             "tuples_per_batch": 50000,
             "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
             "query_result_schema": {
@@ -10782,87 +10860,32 @@
                "url"
             ]
          }
-      },
-      "maxbps_zstd_50k_unbuffered_comp_enc_all": {
-         "192.168.2.61:8017": {
-            "compression": "zstd",
-            "encoding": "dictionary",
-            "use_buffering": false,
-            "tuples_per_batch": 50000,
-            "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
-            "query_result_schema": {
-               "fields": [
-                  {
-                     "name": "auction",
-                     "type": "int64"
-                  },
-                  {
-                     "name": "bidder",
-                     "type": "int64"
-                  },
-                  {
-                     "name": "price",
-                     "type": "int64"
-                  },
-                  {
-                     "name": "channel",
-                     "type": "string"
-                  },
-                  {
-                     "name": "url",
-                     "type": "string"
-                  },
-                  {
-                     "name": "date_time",
-                     "type": "int64"
-                  }
-               ]
-            },
-            "columns_to_encode": [
-               "url"
-            ]
-         },
-         "192.168.2.63:8017": {
-            "compression": "zstd",
-            "encoding": "dictionary",
-            "use_buffering": false,
-            "tuples_per_batch": 50000,
-            "query": "SELECT auction, bidder, price, channel, url, date_time FROM nexmark_data",
-            "query_result_schema": {
-               "fields": [
-                  {
-                     "name": "auction",
-                     "type": "int64"
-                  },
-                  {
-                     "name": "bidder",
-                     "type": "int64"
-                  },
-                  {
-                     "name": "price",
-                     "type": "int64"
-                  },
-                  {
-                     "name": "channel",
-                     "type": "string"
-                  },
-                  {
-                     "name": "url",
-                     "type": "string"
-                  },
-                  {
-                     "name": "date_time",
-                     "type": "int64"
-                  }
-               ]
-            },
-            "columns_to_encode": [
-               "url"
-            ]
-         }
       }
    },
    "experiments": [
+      {
+         "included_nodes": [
+            0,
+            1
+         ],
+         "iterations": 3,
+         "overridden_params": [
+            {
+               "tuples_per_batch": 10000,
+               "batches_per_second": null,
+               "compression": null,
+               "encoding": null
+            },
+            {
+               "tuples_per_batch": 10000,
+               "batches_per_second": null,
+               "compression": null,
+               "encoding": null
+            }
+         ],
+         "name": "maxbps_raw_10k_buffered_none_all",
+         "node_config": "maxbps_raw_10k_buffered_none_all"
+      },
       {
          "included_nodes": [
             0,
@@ -10952,8 +10975,8 @@
                "encoding": null
             }
          ],
-         "name": "maxbps_raw_10k_buffered_none_all",
-         "node_config": "maxbps_raw_10k_buffered_none_all"
+         "name": "maxbps_raw_10k_unbuffered_none_all",
+         "node_config": "maxbps_raw_10k_unbuffered_none_all"
       },
       {
          "included_nodes": [
@@ -11035,17 +11058,23 @@
                "tuples_per_batch": 10000,
                "batches_per_second": null,
                "compression": null,
-               "encoding": null
+               "encoding": "dictionary",
+               "columns_to_encode": [
+                  "url"
+               ]
             },
             {
                "tuples_per_batch": 10000,
                "batches_per_second": null,
                "compression": null,
-               "encoding": null
+               "encoding": "dictionary",
+               "columns_to_encode": [
+                  "url"
+               ]
             }
          ],
-         "name": "maxbps_raw_10k_unbuffered_none_all",
-         "node_config": "maxbps_raw_10k_unbuffered_none_all"
+         "name": "maxbps_raw_10k_buffered_enc_all",
+         "node_config": "maxbps_raw_10k_buffered_enc_all"
       },
       {
          "included_nodes": [
@@ -11160,8 +11189,8 @@
                ]
             }
          ],
-         "name": "maxbps_raw_10k_buffered_enc_all",
-         "node_config": "maxbps_raw_10k_buffered_enc_all"
+         "name": "maxbps_raw_10k_unbuffered_enc_all",
+         "node_config": "maxbps_raw_10k_unbuffered_enc_all"
       },
       {
          "included_nodes": [
@@ -11260,24 +11289,18 @@
             {
                "tuples_per_batch": 10000,
                "batches_per_second": null,
-               "compression": null,
-               "encoding": "dictionary",
-               "columns_to_encode": [
-                  "url"
-               ]
+               "compression": "lz4",
+               "encoding": null
             },
             {
                "tuples_per_batch": 10000,
                "batches_per_second": null,
-               "compression": null,
-               "encoding": "dictionary",
-               "columns_to_encode": [
-                  "url"
-               ]
+               "compression": "lz4",
+               "encoding": null
             }
          ],
-         "name": "maxbps_raw_10k_unbuffered_enc_all",
-         "node_config": "maxbps_raw_10k_unbuffered_enc_all"
+         "name": "maxbps_lz4_10k_buffered_comp_all",
+         "node_config": "maxbps_lz4_10k_buffered_comp_all"
       },
       {
          "included_nodes": [
@@ -11368,8 +11391,8 @@
                "encoding": null
             }
          ],
-         "name": "maxbps_lz4_10k_buffered_comp_all",
-         "node_config": "maxbps_lz4_10k_buffered_comp_all"
+         "name": "maxbps_lz4_10k_unbuffered_comp_all",
+         "node_config": "maxbps_lz4_10k_unbuffered_comp_all"
       },
       {
          "included_nodes": [
@@ -11451,17 +11474,23 @@
                "tuples_per_batch": 10000,
                "batches_per_second": null,
                "compression": "lz4",
-               "encoding": null
+               "encoding": "dictionary",
+               "columns_to_encode": [
+                  "url"
+               ]
             },
             {
                "tuples_per_batch": 10000,
                "batches_per_second": null,
                "compression": "lz4",
-               "encoding": null
+               "encoding": "dictionary",
+               "columns_to_encode": [
+                  "url"
+               ]
             }
          ],
-         "name": "maxbps_lz4_10k_unbuffered_comp_all",
-         "node_config": "maxbps_lz4_10k_unbuffered_comp_all"
+         "name": "maxbps_lz4_10k_buffered_comp_enc_all",
+         "node_config": "maxbps_lz4_10k_buffered_comp_enc_all"
       },
       {
          "included_nodes": [
@@ -11576,8 +11605,8 @@
                ]
             }
          ],
-         "name": "maxbps_lz4_10k_buffered_comp_enc_all",
-         "node_config": "maxbps_lz4_10k_buffered_comp_enc_all"
+         "name": "maxbps_lz4_10k_unbuffered_comp_enc_all",
+         "node_config": "maxbps_lz4_10k_unbuffered_comp_enc_all"
       },
       {
          "included_nodes": [
@@ -11676,24 +11705,18 @@
             {
                "tuples_per_batch": 10000,
                "batches_per_second": null,
-               "compression": "lz4",
-               "encoding": "dictionary",
-               "columns_to_encode": [
-                  "url"
-               ]
+               "compression": "zstd",
+               "encoding": null
             },
             {
                "tuples_per_batch": 10000,
                "batches_per_second": null,
-               "compression": "lz4",
-               "encoding": "dictionary",
-               "columns_to_encode": [
-                  "url"
-               ]
+               "compression": "zstd",
+               "encoding": null
             }
          ],
-         "name": "maxbps_lz4_10k_unbuffered_comp_enc_all",
-         "node_config": "maxbps_lz4_10k_unbuffered_comp_enc_all"
+         "name": "maxbps_zstd_10k_buffered_comp_all",
+         "node_config": "maxbps_zstd_10k_buffered_comp_all"
       },
       {
          "included_nodes": [
@@ -11784,8 +11807,8 @@
                "encoding": null
             }
          ],
-         "name": "maxbps_zstd_10k_buffered_comp_all",
-         "node_config": "maxbps_zstd_10k_buffered_comp_all"
+         "name": "maxbps_zstd_10k_unbuffered_comp_all",
+         "node_config": "maxbps_zstd_10k_unbuffered_comp_all"
       },
       {
          "included_nodes": [
@@ -11867,17 +11890,23 @@
                "tuples_per_batch": 10000,
                "batches_per_second": null,
                "compression": "zstd",
-               "encoding": null
+               "encoding": "dictionary",
+               "columns_to_encode": [
+                  "url"
+               ]
             },
             {
                "tuples_per_batch": 10000,
                "batches_per_second": null,
                "compression": "zstd",
-               "encoding": null
+               "encoding": "dictionary",
+               "columns_to_encode": [
+                  "url"
+               ]
             }
          ],
-         "name": "maxbps_zstd_10k_unbuffered_comp_all",
-         "node_config": "maxbps_zstd_10k_unbuffered_comp_all"
+         "name": "maxbps_zstd_10k_buffered_comp_enc_all",
+         "node_config": "maxbps_zstd_10k_buffered_comp_enc_all"
       },
       {
          "included_nodes": [
@@ -11992,8 +12021,8 @@
                ]
             }
          ],
-         "name": "maxbps_zstd_10k_buffered_comp_enc_all",
-         "node_config": "maxbps_zstd_10k_buffered_comp_enc_all"
+         "name": "maxbps_zstd_10k_unbuffered_comp_enc_all",
+         "node_config": "maxbps_zstd_10k_unbuffered_comp_enc_all"
       },
       {
          "included_nodes": [
@@ -12090,26 +12119,20 @@
          "iterations": 3,
          "overridden_params": [
             {
-               "tuples_per_batch": 10000,
+               "tuples_per_batch": 25000,
                "batches_per_second": null,
-               "compression": "zstd",
-               "encoding": "dictionary",
-               "columns_to_encode": [
-                  "url"
-               ]
+               "compression": null,
+               "encoding": null
             },
             {
-               "tuples_per_batch": 10000,
+               "tuples_per_batch": 25000,
                "batches_per_second": null,
-               "compression": "zstd",
-               "encoding": "dictionary",
-               "columns_to_encode": [
-                  "url"
-               ]
+               "compression": null,
+               "encoding": null
             }
          ],
-         "name": "maxbps_zstd_10k_unbuffered_comp_enc_all",
-         "node_config": "maxbps_zstd_10k_unbuffered_comp_enc_all"
+         "name": "maxbps_raw_25k_buffered_none_all",
+         "node_config": "maxbps_raw_25k_buffered_none_all"
       },
       {
          "included_nodes": [
@@ -12200,8 +12223,8 @@
                "encoding": null
             }
          ],
-         "name": "maxbps_raw_25k_buffered_none_all",
-         "node_config": "maxbps_raw_25k_buffered_none_all"
+         "name": "maxbps_raw_25k_unbuffered_none_all",
+         "node_config": "maxbps_raw_25k_unbuffered_none_all"
       },
       {
          "included_nodes": [
@@ -12283,17 +12306,23 @@
                "tuples_per_batch": 25000,
                "batches_per_second": null,
                "compression": null,
-               "encoding": null
+               "encoding": "dictionary",
+               "columns_to_encode": [
+                  "url"
+               ]
             },
             {
                "tuples_per_batch": 25000,
                "batches_per_second": null,
                "compression": null,
-               "encoding": null
+               "encoding": "dictionary",
+               "columns_to_encode": [
+                  "url"
+               ]
             }
          ],
-         "name": "maxbps_raw_25k_unbuffered_none_all",
-         "node_config": "maxbps_raw_25k_unbuffered_none_all"
+         "name": "maxbps_raw_25k_buffered_enc_all",
+         "node_config": "maxbps_raw_25k_buffered_enc_all"
       },
       {
          "included_nodes": [
@@ -12408,8 +12437,8 @@
                ]
             }
          ],
-         "name": "maxbps_raw_25k_buffered_enc_all",
-         "node_config": "maxbps_raw_25k_buffered_enc_all"
+         "name": "maxbps_raw_25k_unbuffered_enc_all",
+         "node_config": "maxbps_raw_25k_unbuffered_enc_all"
       },
       {
          "included_nodes": [
@@ -12508,24 +12537,18 @@
             {
                "tuples_per_batch": 25000,
                "batches_per_second": null,
-               "compression": null,
-               "encoding": "dictionary",
-               "columns_to_encode": [
-                  "url"
-               ]
+               "compression": "lz4",
+               "encoding": null
             },
             {
                "tuples_per_batch": 25000,
                "batches_per_second": null,
-               "compression": null,
-               "encoding": "dictionary",
-               "columns_to_encode": [
-                  "url"
-               ]
+               "compression": "lz4",
+               "encoding": null
             }
          ],
-         "name": "maxbps_raw_25k_unbuffered_enc_all",
-         "node_config": "maxbps_raw_25k_unbuffered_enc_all"
+         "name": "maxbps_lz4_25k_buffered_comp_all",
+         "node_config": "maxbps_lz4_25k_buffered_comp_all"
       },
       {
          "included_nodes": [
@@ -12616,8 +12639,8 @@
                "encoding": null
             }
          ],
-         "name": "maxbps_lz4_25k_buffered_comp_all",
-         "node_config": "maxbps_lz4_25k_buffered_comp_all"
+         "name": "maxbps_lz4_25k_unbuffered_comp_all",
+         "node_config": "maxbps_lz4_25k_unbuffered_comp_all"
       },
       {
          "included_nodes": [
@@ -12699,17 +12722,23 @@
                "tuples_per_batch": 25000,
                "batches_per_second": null,
                "compression": "lz4",
-               "encoding": null
+               "encoding": "dictionary",
+               "columns_to_encode": [
+                  "url"
+               ]
             },
             {
                "tuples_per_batch": 25000,
                "batches_per_second": null,
                "compression": "lz4",
-               "encoding": null
+               "encoding": "dictionary",
+               "columns_to_encode": [
+                  "url"
+               ]
             }
          ],
-         "name": "maxbps_lz4_25k_unbuffered_comp_all",
-         "node_config": "maxbps_lz4_25k_unbuffered_comp_all"
+         "name": "maxbps_lz4_25k_buffered_comp_enc_all",
+         "node_config": "maxbps_lz4_25k_buffered_comp_enc_all"
       },
       {
          "included_nodes": [
@@ -12824,8 +12853,8 @@
                ]
             }
          ],
-         "name": "maxbps_lz4_25k_buffered_comp_enc_all",
-         "node_config": "maxbps_lz4_25k_buffered_comp_enc_all"
+         "name": "maxbps_lz4_25k_unbuffered_comp_enc_all",
+         "node_config": "maxbps_lz4_25k_unbuffered_comp_enc_all"
       },
       {
          "included_nodes": [
@@ -12924,24 +12953,18 @@
             {
                "tuples_per_batch": 25000,
                "batches_per_second": null,
-               "compression": "lz4",
-               "encoding": "dictionary",
-               "columns_to_encode": [
-                  "url"
-               ]
+               "compression": "zstd",
+               "encoding": null
             },
             {
                "tuples_per_batch": 25000,
                "batches_per_second": null,
-               "compression": "lz4",
-               "encoding": "dictionary",
-               "columns_to_encode": [
-                  "url"
-               ]
+               "compression": "zstd",
+               "encoding": null
             }
          ],
-         "name": "maxbps_lz4_25k_unbuffered_comp_enc_all",
-         "node_config": "maxbps_lz4_25k_unbuffered_comp_enc_all"
+         "name": "maxbps_zstd_25k_buffered_comp_all",
+         "node_config": "maxbps_zstd_25k_buffered_comp_all"
       },
       {
          "included_nodes": [
@@ -13032,8 +13055,8 @@
                "encoding": null
             }
          ],
-         "name": "maxbps_zstd_25k_buffered_comp_all",
-         "node_config": "maxbps_zstd_25k_buffered_comp_all"
+         "name": "maxbps_zstd_25k_unbuffered_comp_all",
+         "node_config": "maxbps_zstd_25k_unbuffered_comp_all"
       },
       {
          "included_nodes": [
@@ -13115,17 +13138,23 @@
                "tuples_per_batch": 25000,
                "batches_per_second": null,
                "compression": "zstd",
-               "encoding": null
+               "encoding": "dictionary",
+               "columns_to_encode": [
+                  "url"
+               ]
             },
             {
                "tuples_per_batch": 25000,
                "batches_per_second": null,
                "compression": "zstd",
-               "encoding": null
+               "encoding": "dictionary",
+               "columns_to_encode": [
+                  "url"
+               ]
             }
          ],
-         "name": "maxbps_zstd_25k_unbuffered_comp_all",
-         "node_config": "maxbps_zstd_25k_unbuffered_comp_all"
+         "name": "maxbps_zstd_25k_buffered_comp_enc_all",
+         "node_config": "maxbps_zstd_25k_buffered_comp_enc_all"
       },
       {
          "included_nodes": [
@@ -13240,8 +13269,8 @@
                ]
             }
          ],
-         "name": "maxbps_zstd_25k_buffered_comp_enc_all",
-         "node_config": "maxbps_zstd_25k_buffered_comp_enc_all"
+         "name": "maxbps_zstd_25k_unbuffered_comp_enc_all",
+         "node_config": "maxbps_zstd_25k_unbuffered_comp_enc_all"
       },
       {
          "included_nodes": [
@@ -13338,26 +13367,20 @@
          "iterations": 3,
          "overridden_params": [
             {
-               "tuples_per_batch": 25000,
+               "tuples_per_batch": 50000,
                "batches_per_second": null,
-               "compression": "zstd",
-               "encoding": "dictionary",
-               "columns_to_encode": [
-                  "url"
-               ]
+               "compression": null,
+               "encoding": null
             },
             {
-               "tuples_per_batch": 25000,
+               "tuples_per_batch": 50000,
                "batches_per_second": null,
-               "compression": "zstd",
-               "encoding": "dictionary",
-               "columns_to_encode": [
-                  "url"
-               ]
+               "compression": null,
+               "encoding": null
             }
          ],
-         "name": "maxbps_zstd_25k_unbuffered_comp_enc_all",
-         "node_config": "maxbps_zstd_25k_unbuffered_comp_enc_all"
+         "name": "maxbps_raw_50k_buffered_none_all",
+         "node_config": "maxbps_raw_50k_buffered_none_all"
       },
       {
          "included_nodes": [
@@ -13448,8 +13471,8 @@
                "encoding": null
             }
          ],
-         "name": "maxbps_raw_50k_buffered_none_all",
-         "node_config": "maxbps_raw_50k_buffered_none_all"
+         "name": "maxbps_raw_50k_unbuffered_none_all",
+         "node_config": "maxbps_raw_50k_unbuffered_none_all"
       },
       {
          "included_nodes": [
@@ -13531,17 +13554,23 @@
                "tuples_per_batch": 50000,
                "batches_per_second": null,
                "compression": null,
-               "encoding": null
+               "encoding": "dictionary",
+               "columns_to_encode": [
+                  "url"
+               ]
             },
             {
                "tuples_per_batch": 50000,
                "batches_per_second": null,
                "compression": null,
-               "encoding": null
+               "encoding": "dictionary",
+               "columns_to_encode": [
+                  "url"
+               ]
             }
          ],
-         "name": "maxbps_raw_50k_unbuffered_none_all",
-         "node_config": "maxbps_raw_50k_unbuffered_none_all"
+         "name": "maxbps_raw_50k_buffered_enc_all",
+         "node_config": "maxbps_raw_50k_buffered_enc_all"
       },
       {
          "included_nodes": [
@@ -13656,8 +13685,8 @@
                ]
             }
          ],
-         "name": "maxbps_raw_50k_buffered_enc_all",
-         "node_config": "maxbps_raw_50k_buffered_enc_all"
+         "name": "maxbps_raw_50k_unbuffered_enc_all",
+         "node_config": "maxbps_raw_50k_unbuffered_enc_all"
       },
       {
          "included_nodes": [
@@ -13756,24 +13785,18 @@
             {
                "tuples_per_batch": 50000,
                "batches_per_second": null,
-               "compression": null,
-               "encoding": "dictionary",
-               "columns_to_encode": [
-                  "url"
-               ]
+               "compression": "lz4",
+               "encoding": null
             },
             {
                "tuples_per_batch": 50000,
                "batches_per_second": null,
-               "compression": null,
-               "encoding": "dictionary",
-               "columns_to_encode": [
-                  "url"
-               ]
+               "compression": "lz4",
+               "encoding": null
             }
          ],
-         "name": "maxbps_raw_50k_unbuffered_enc_all",
-         "node_config": "maxbps_raw_50k_unbuffered_enc_all"
+         "name": "maxbps_lz4_50k_buffered_comp_all",
+         "node_config": "maxbps_lz4_50k_buffered_comp_all"
       },
       {
          "included_nodes": [
@@ -13864,8 +13887,8 @@
                "encoding": null
             }
          ],
-         "name": "maxbps_lz4_50k_buffered_comp_all",
-         "node_config": "maxbps_lz4_50k_buffered_comp_all"
+         "name": "maxbps_lz4_50k_unbuffered_comp_all",
+         "node_config": "maxbps_lz4_50k_unbuffered_comp_all"
       },
       {
          "included_nodes": [
@@ -13947,17 +13970,23 @@
                "tuples_per_batch": 50000,
                "batches_per_second": null,
                "compression": "lz4",
-               "encoding": null
+               "encoding": "dictionary",
+               "columns_to_encode": [
+                  "url"
+               ]
             },
             {
                "tuples_per_batch": 50000,
                "batches_per_second": null,
                "compression": "lz4",
-               "encoding": null
+               "encoding": "dictionary",
+               "columns_to_encode": [
+                  "url"
+               ]
             }
          ],
-         "name": "maxbps_lz4_50k_unbuffered_comp_all",
-         "node_config": "maxbps_lz4_50k_unbuffered_comp_all"
+         "name": "maxbps_lz4_50k_buffered_comp_enc_all",
+         "node_config": "maxbps_lz4_50k_buffered_comp_enc_all"
       },
       {
          "included_nodes": [
@@ -14072,8 +14101,8 @@
                ]
             }
          ],
-         "name": "maxbps_lz4_50k_buffered_comp_enc_all",
-         "node_config": "maxbps_lz4_50k_buffered_comp_enc_all"
+         "name": "maxbps_lz4_50k_unbuffered_comp_enc_all",
+         "node_config": "maxbps_lz4_50k_unbuffered_comp_enc_all"
       },
       {
          "included_nodes": [
@@ -14172,24 +14201,18 @@
             {
                "tuples_per_batch": 50000,
                "batches_per_second": null,
-               "compression": "lz4",
-               "encoding": "dictionary",
-               "columns_to_encode": [
-                  "url"
-               ]
+               "compression": "zstd",
+               "encoding": null
             },
             {
                "tuples_per_batch": 50000,
                "batches_per_second": null,
-               "compression": "lz4",
-               "encoding": "dictionary",
-               "columns_to_encode": [
-                  "url"
-               ]
+               "compression": "zstd",
+               "encoding": null
             }
          ],
-         "name": "maxbps_lz4_50k_unbuffered_comp_enc_all",
-         "node_config": "maxbps_lz4_50k_unbuffered_comp_enc_all"
+         "name": "maxbps_zstd_50k_buffered_comp_all",
+         "node_config": "maxbps_zstd_50k_buffered_comp_all"
       },
       {
          "included_nodes": [
@@ -14280,8 +14303,8 @@
                "encoding": null
             }
          ],
-         "name": "maxbps_zstd_50k_buffered_comp_all",
-         "node_config": "maxbps_zstd_50k_buffered_comp_all"
+         "name": "maxbps_zstd_50k_unbuffered_comp_all",
+         "node_config": "maxbps_zstd_50k_unbuffered_comp_all"
       },
       {
          "included_nodes": [
@@ -14363,17 +14386,23 @@
                "tuples_per_batch": 50000,
                "batches_per_second": null,
                "compression": "zstd",
-               "encoding": null
+               "encoding": "dictionary",
+               "columns_to_encode": [
+                  "url"
+               ]
             },
             {
                "tuples_per_batch": 50000,
                "batches_per_second": null,
                "compression": "zstd",
-               "encoding": null
+               "encoding": "dictionary",
+               "columns_to_encode": [
+                  "url"
+               ]
             }
          ],
-         "name": "maxbps_zstd_50k_unbuffered_comp_all",
-         "node_config": "maxbps_zstd_50k_unbuffered_comp_all"
+         "name": "maxbps_zstd_50k_buffered_comp_enc_all",
+         "node_config": "maxbps_zstd_50k_buffered_comp_enc_all"
       },
       {
          "included_nodes": [
@@ -14488,8 +14517,8 @@
                ]
             }
          ],
-         "name": "maxbps_zstd_50k_buffered_comp_enc_all",
-         "node_config": "maxbps_zstd_50k_buffered_comp_enc_all"
+         "name": "maxbps_zstd_50k_unbuffered_comp_enc_all",
+         "node_config": "maxbps_zstd_50k_unbuffered_comp_enc_all"
       },
       {
          "included_nodes": [
@@ -14577,35 +14606,6 @@
          ],
          "name": "maxbps_zstd_50k_unbuffered_comp_enc_gtz",
          "node_config": "maxbps_zstd_50k_unbuffered_comp_enc_gtz"
-      },
-      {
-         "included_nodes": [
-            0,
-            1
-         ],
-         "iterations": 3,
-         "overridden_params": [
-            {
-               "tuples_per_batch": 50000,
-               "batches_per_second": null,
-               "compression": "zstd",
-               "encoding": "dictionary",
-               "columns_to_encode": [
-                  "url"
-               ]
-            },
-            {
-               "tuples_per_batch": 50000,
-               "batches_per_second": null,
-               "compression": "zstd",
-               "encoding": "dictionary",
-               "columns_to_encode": [
-                  "url"
-               ]
-            }
-         ],
-         "name": "maxbps_zstd_50k_unbuffered_comp_enc_all",
-         "node_config": "maxbps_zstd_50k_unbuffered_comp_enc_all"
       }
    ],
    "cluster_nodes": [
